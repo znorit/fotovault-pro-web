@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://znorit.github.io/fotovault-pro-web/sitemap.xml

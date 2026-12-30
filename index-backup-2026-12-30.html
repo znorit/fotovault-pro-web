@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FotoVault Pro — Organiza fotos por fecha y encuentra duplicadas en Windows</title>
+  <meta name="description" content="FotoVault Pro organiza fotos por fecha en Windows, encuentra fotos duplicadas y convierte HEIC a JPG. Descarga la demo gratuita para Windows 10/11." />
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XGBY6QDW6N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XGBY6QDW6N');
+  </script>
+  <style>
+    :root {
+      --bg:       #0d1525;
+      --bg2:      #111e33;
+      --card:     #162038;
+      --border:   #1e3050;
+      --teal:     #00d4aa;
+      --teal2:    #00b894;
+      --blue:     #1a8cff;
+      --text:     #e8edf5;
+      --muted:    #8a9bb8;
+      --white:    #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+      background: rgba(13,21,37,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .6rem; }
+    .nav-brand img { width: 32px; height: 32px; border-radius: 6px; }
+    .nav-brand span { font-weight: 700; font-size: 1.05rem; color: var(--white); }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); color: #0d1525;
+      padding: .45rem 1.1rem; border-radius: 8px;
+      font-weight: 700; font-size: .85rem; text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--teal2); }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 5rem 1.5rem 3rem;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, #0a2040 0%, var(--bg) 70%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(0,212,170,.12); border: 1px solid rgba(0,212,170,.3);
+      color: var(--teal); padding: .3rem .9rem; border-radius: 99px;
+      font-size: .8rem; font-weight: 600; margin-bottom: 1.5rem;
+      letter-spacing: .03em;
+    }
+    .hero-logo {
+      width: 110px; height: 110px; border-radius: 22px;
+      box-shadow: 0 0 40px rgba(0,212,170,.25);
+      margin-bottom: 1.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800; line-height: 1.15;
+      color: var(--white); max-width: 720px; margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 560px; margin-bottom: 2.2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--teal); color: #0d1525;
+      padding: .85rem 2rem; border-radius: 10px;
+      font-weight: 800; font-size: 1rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,212,170,.35);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,212,170,.45); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+      padding: .85rem 1.8rem; border-radius: 10px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ── DOWNLOAD BUTTONS (GitHub / Microsoft Store) ── */
+    .dl-group { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .dl-or { font-size: .78rem; color: var(--muted); margin: .2rem 0; }
+    .dl-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #fff; padding: .65rem 1.4rem; border-radius: 9px;
+      width: 260px; text-decoration: none; transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(0,0,0,.3); }
+    .dl-btn svg { flex-shrink: 0; }
+    .dl-btn-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .dl-btn-sub { font-size: .68rem; color: #666; line-height: 1.4; }
+    .dl-btn-main { font-size: .95rem; font-weight: 700; color: #000; line-height: 1.3; }
+
+    /* ── LANG SWITCHER ── */
+    .nav-right { display: flex; align-items: center; gap: .6rem; }
+    .lang-wrap { position: relative; }
+    .lang-btn {
+      display: flex; align-items: center; gap: 5px;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+      padding: .38rem .7rem; border-radius: 7px;
+      font-size: .85rem; cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .lang-wrap:hover .lang-btn { border-color: var(--teal); color: var(--text); }
+    .lang-btn .lchev { font-size: .65rem; transition: transform .2s; }
+    .lang-wrap:hover .lchev { transform: rotate(180deg); }
+    .lang-dropdown {
+      display: none; position: absolute; top: 100%; right: 0;
+      padding-top: 8px; min-width: 155px; z-index: 99;
+    }
+    .lang-wrap:hover .lang-dropdown { display: block; }
+    .lang-dropdown-inner {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .lang-option {
+      display: flex; align-items: center; gap: 8px;
+      padding: .4rem .8rem; border-radius: 6px;
+      font-size: .85rem; color: var(--muted);
+      cursor: pointer; transition: background .15s, color .15s;
+    }
+    .lang-option:hover { background: rgba(0,212,170,.1); color: var(--teal); }
+    .lang-option.active { color: var(--teal); font-weight: 600; }
+
+    /* ── NAV DOWNLOAD DROPDOWN ── */
+    .nav-dl-wrap { position: relative; }
+    .nav-dl-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--teal); color: #0d1525;
+      padding: .45rem 1.1rem; border-radius: 8px;
+      font-weight: 700; font-size: .85rem; cursor: pointer;
+      transition: background .2s;
+    }
+    .nav-dl-wrap:hover .nav-dl-btn { background: var(--teal2); }
+    .nav-dl-btn .chevron { font-size: .7rem; transition: transform .2s; }
+    .nav-dl-wrap:hover .chevron { transform: rotate(180deg); }
+    .nav-dropdown {
+      display: none; position: absolute; top: 100%; right: 0;
+      padding-top: 8px; /* puente invisible: mantiene el hover continuo */
+      min-width: 230px; z-index: 99;
+    }
+    .nav-dl-wrap:hover .nav-dropdown { display: block; }
+    .nav-dropdown-inner {
+      display: flex; flex-direction: column; gap: 4px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+    .nav-dropdown .dl-btn { width: 100%; box-shadow: none; }
+
+    .hero-meta {
+      margin-top: 1.2rem; font-size: .82rem; color: var(--muted);
+      display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+    }
+    .hero-meta span::before { content: "✓  "; color: var(--teal); }
+
+    /* ── SCREENSHOTS ── */
+    .screenshots {
+      padding: 3rem 1.5rem 4rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .screenshots h2 {
+      font-size: 1.6rem; font-weight: 700; color: var(--white);
+      margin-bottom: .5rem; text-align: center;
+    }
+    .screenshots .sub {
+      color: var(--muted); font-size: .95rem;
+      text-align: center; margin-bottom: 2rem;
+    }
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.2rem; max-width: 1100px; width: 100%;
+    }
+    .screenshots-grid img {
+      width: 100%; border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(0,0,0,.5);
+      transition: transform .2s;
+    }
+    .screenshots-grid img:hover { transform: scale(1.02); }
+
+    /* ── FEATURES ── */
+    .features {
+      background: var(--bg2);
+      padding: 4rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .section-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: .6rem; text-align: center;
+    }
+    .features h2 {
+      font-size: 1.8rem; font-weight: 700; color: var(--white);
+      text-align: center; max-width: 600px; margin-bottom: 2.5rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.2rem; max-width: 1100px; width: 100%;
+    }
+    .feature-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .feature-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+    .feature-icon {
+      font-size: 1.8rem; margin-bottom: .8rem;
+    }
+    .feature-card h3 {
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      margin-bottom: .4rem;
+    }
+    .feature-card p { font-size: .88rem; color: var(--muted); }
+
+    /* ── STATS BAR ── */
+    .stats {
+      background: linear-gradient(135deg, #0a2040 0%, #0d2d3a 100%);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem;
+    }
+    .stat { text-align: center; }
+    .stat .num {
+      font-size: 2.2rem; font-weight: 800; color: var(--teal);
+      line-height: 1;
+    }
+    .stat .lbl { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── CHANGELOG ── */
+    .changelog {
+      padding: 4rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--bg);
+    }
+    .changelog h2 {
+      font-size: 1.8rem; font-weight: 700; color: var(--white);
+      text-align: center; margin-bottom: .4rem;
+    }
+    .changelog .sub {
+      color: var(--muted); text-align: center; margin-bottom: 2.5rem; font-size: .95rem;
+    }
+    .changelog-list {
+      max-width: 720px; width: 100%;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .cl-entry {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.4rem 1.6rem;
+      display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.2rem;
+      align-items: start;
+    }
+    .cl-entry.latest { border-color: var(--teal); box-shadow: 0 0 20px rgba(0,212,170,.1); }
+    .cl-version {
+      font-size: .78rem; font-weight: 800; letter-spacing: .05em;
+      color: var(--teal); white-space: nowrap; padding-top: .15rem;
+    }
+    .cl-badge-new {
+      display: inline-block; background: var(--teal); color: #0d1525;
+      font-size: .65rem; font-weight: 800; padding: .1rem .45rem;
+      border-radius: 4px; margin-left: .4rem; letter-spacing: .04em;
+      vertical-align: middle;
+    }
+    .cl-date {
+      grid-column: 1; font-size: .75rem; color: var(--muted); white-space: nowrap;
+    }
+    .cl-content { grid-row: span 2; }
+    .cl-title {
+      font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .5rem;
+    }
+    .cl-items { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+    .cl-items li { font-size: .85rem; color: var(--muted); }
+    .cl-items li::before { content: "→  "; color: var(--teal); font-weight: 700; }
+
+    /* ── PRICING ── */
+    .pricing {
+      padding: 4rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .pricing h2 {
+      font-size: 1.8rem; font-weight: 700; color: var(--white);
+      text-align: center; margin-bottom: .5rem;
+    }
+    .pricing .sub {
+      color: var(--muted); text-align: center; margin-bottom: 2.5rem;
+    }
+    .pricing-cards {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+      max-width: 900px;
+    }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem 2.2rem;
+      flex: 1; min-width: 260px; max-width: 360px;
+      display: flex; flex-direction: column; gap: .8rem;
+    }
+    .price-card.featured {
+      border-color: var(--teal);
+      box-shadow: 0 0 30px rgba(0,212,170,.15);
+      position: relative;
+    }
+    .badge-popular {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--teal); color: #0d1525;
+      font-size: .72rem; font-weight: 800; padding: .2rem .9rem;
+      border-radius: 99px; letter-spacing: .05em; text-transform: uppercase;
+    }
+    .price-card .plan { font-size: .85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .price-card .amount {
+      font-size: 2.6rem; font-weight: 800; color: var(--white); line-height: 1;
+    }
+    .price-card .amount span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .price-card .desc { font-size: .88rem; color: var(--muted); }
+    .price-card ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .price-card li { font-size: .88rem; color: var(--text); }
+    .price-card li::before { content: "✓  "; color: var(--teal); font-weight: 700; }
+    .price-card .btn-price {
+      margin-top: .5rem;
+      display: block; text-align: center;
+      background: var(--teal); color: #0d1525;
+      padding: .75rem; border-radius: 8px;
+      font-weight: 700; text-decoration: none;
+      transition: background .2s;
+    }
+    .price-card .btn-price:hover { background: var(--teal2); }
+    .price-card .btn-price.outline {
+      background: transparent; color: var(--teal);
+      border: 1px solid var(--teal);
+    }
+    .price-card .btn-price.outline:hover { background: rgba(0,212,170,.1); }
+
+    /* ── FAQ ── */
+    .faq {
+      background: var(--bg2);
+      padding: 4rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .faq h2 {
+      font-size: 1.8rem; font-weight: 700; color: var(--white);
+      text-align: center; margin-bottom: 2rem;
+    }
+    .faq-list { max-width: 740px; width: 100%; display: flex; flex-direction: column; gap: .8rem; }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    details[open] { border-color: var(--teal); }
+    summary {
+      padding: 1.1rem 1.4rem;
+      font-weight: 600; font-size: .95rem; color: var(--white);
+      cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--teal); font-size: 1.3rem; }
+    details[open] summary::after { content: "−"; }
+    .faq-body { padding: 0 1.4rem 1.2rem; font-size: .9rem; color: var(--muted); line-height: 1.7; }
+    .faq-body strong { color: var(--text); }
+    .faq-body ol { padding-left: 1.2rem; margin-top: .4rem; }
+    .faq-body ol li { margin-bottom: .3rem; }
+
+    /* ── DOWNLOAD CTA ── */
+    .cta-bottom {
+      padding: 4.5rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 100%, #0a2040 0%, var(--bg) 70%);
+    }
+    .cta-bottom h2 {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 800; color: var(--white); max-width: 600px; margin-bottom: 1rem;
+    }
+    .cta-bottom p { color: var(--muted); margin-bottom: 2rem; max-width: 480px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: .82rem; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+
+    /* ── SECURITY NOTICE ── */
+    .security-notice {
+      background: rgba(26,140,255,.08);
+      border: 1px solid rgba(26,140,255,.25);
+      border-radius: 10px; padding: 1rem 1.4rem;
+      max-width: 700px; margin: 1.5rem auto 0;
+      font-size: .85rem; color: var(--muted);
+      display: flex; gap: .8rem; align-items: flex-start;
+    }
+    .security-notice .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .05rem; }
+    .security-notice strong { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .screenshots-grid { grid-template-columns: 1fr; }
+      .pricing-cards { flex-direction: column; align-items: center; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <img src="img/logo.png" alt="FotoVault Pro logo" />
+    <span>FotoVault Pro</span>
+  </div>
+  <div class="nav-links">
+    <a href="#caracteristicas" data-i18n="nav-features">Características</a>
+    <a href="#capturas" data-i18n="nav-screenshots">Capturas</a>
+    <a href="#novedades" data-i18n="nav-whats-new">Novedades</a>
+    <a href="#precios" data-i18n="nav-pricing">Precios</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+  <div class="lang-wrap">
+    <div class="lang-btn"><span id="lang-flag">🇪🇸</span> <span class="lchev">▾</span></div>
+    <div class="lang-dropdown"><div class="lang-dropdown-inner">
+      <div class="lang-option active" onclick="switchLang('es')">🇪🇸 Español</div>
+      <div class="lang-option" onclick="switchLang('en')">🇬🇧 English</div>
+      <div class="lang-option" onclick="switchLang('fr')">🇫🇷 Français</div>
+      <div class="lang-option" onclick="switchLang('de')">🇩🇪 Deutsch</div>
+      <div class="lang-option" onclick="switchLang('it')">🇮🇹 Italiano</div>
+      <div class="lang-option" onclick="switchLang('pt')">🇵🇹 Português</div>
+    </div></div>
+  </div>
+  <div class="nav-dl-wrap">
+    <div class="nav-dl-btn"><span data-i18n="nav-download">⬇ Descargar Demo</span> <span class="chevron">▾</span></div>
+    <div class="nav-dropdown">
+     <div class="nav-dropdown-inner">
+      <a class="dl-btn" href="https://github.com/znorit/organizador-fotos-releases/releases/latest/download/FotoVaultPro_DEMO_Setup.exe">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#1b1f23"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <div class="dl-btn-text">
+          <span class="dl-btn-sub" data-i18n="dl-free-on">Descargar Demo Gratis en</span>
+          <span class="dl-btn-main">GitHub</span>
+        </div>
+      </a>
+      <a class="dl-btn" href="https://apps.microsoft.com/detail/9PNRNC9872L6" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 21 21" fill="none"><rect x="0" y="0" width="10" height="10" fill="#f25022"/><rect x="11" y="0" width="10" height="10" fill="#7fba00"/><rect x="0" y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>
+        <div class="dl-btn-text">
+          <span class="dl-btn-sub" data-i18n="dl-free-on">Descargar Demo Gratis en</span>
+          <span class="dl-btn-main">Microsoft Store</span>
+        </div>
+      </a>
+     </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge" data-i18n="hero-badge">✦ Versión 10.3.3 · Windows 10/11</div>
+  <img src="img/logo.png" alt="FotoVault Pro" class="hero-logo" />
+  <h1 data-i18n-html="hero-h1">Organiza y protege<br /><span>tus recuerdos</span>, sin perder nada</h1>
+  <p data-i18n-html="hero-p">FotoVault Pro clasifica automáticamente miles de fotos y vídeos por fecha, separa duplicados, similares y borrosas en carpetas aparte, convierte HEIC y corrige rotaciones. <strong>Nunca elimina ningún archivo.</strong></p>
+  <div style="margin:1.2rem 0 0.5rem">
+      <a class="btn-primary" data-i18n="hero-demo-btn" href="https://github.com/znorit/organizador-fotos-releases/releases/latest/download/FotoVaultPro_DEMO_Setup.exe">⬇ Descargar demo gratuita para Windows</a>
+      <p style="margin:0.6rem 0 0" data-i18n="hero-demo-note">Sin registro · Sin tarjeta · Windows 10/11</p>
+      <p style="margin:0.4rem 0 0" data-i18n-html="hero-demo-links"><a href="#precios">Ver licencias</a> · <a href="https://apps.microsoft.com/detail/9pnrnc9872l6" target="_blank" rel="noopener">También disponible en Microsoft Store</a></p>
+    </div>
+    <div class="dl-group">
+    <a class="dl-btn" href="https://github.com/znorit/organizador-fotos-releases/releases/latest/download/FotoVaultPro_DEMO_Setup.exe">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1f23"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      <div class="dl-btn-text">
+        <span class="dl-btn-sub" data-i18n="dl-free-on">Descargar Demo Gratis en</span>
+        <span class="dl-btn-main">GitHub</span>
+      </div>
+    </a>
+    <div class="dl-or">o</div>
+    <a class="dl-btn" href="https://apps.microsoft.com/detail/9PNRNC9872L6" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 21 21" fill="none"><rect x="0" y="0" width="10" height="10" fill="#f25022"/><rect x="11" y="0" width="10" height="10" fill="#7fba00"/><rect x="0" y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>
+      <div class="dl-btn-text">
+        <span class="dl-btn-sub" data-i18n="dl-free-on">Descargar Demo Gratis en</span>
+        <span class="dl-btn-main">Microsoft Store</span>
+      </div>
+    </a>
+  </div>
+  <div style="margin-top:1.2rem">
+    <a class="btn-secondary" href="#capturas">
+      🖼&nbsp; Ver capturas
+    </a>
+  </div>
+  <div class="hero-meta">
+    <span data-i18n="meta-1">No necesita instalar nada más</span>
+    <span data-i18n="meta-2">No borra tus archivos</span>
+    <span data-i18n="meta-3">6 idiomas disponibles</span>
+    <span data-i18n="meta-4">Sin pagos recurrentes</span>
+  </div>
+  <div class="security-notice">
+    <span class="icon">🛡️</span>
+    <div data-i18n-html="security-notice">
+      <strong>¿Windows muestra un aviso de seguridad?</strong> Es normal en software independiente.
+      Haz clic en <strong>"Más información"</strong> y luego en <strong>"Ejecutar de todas formas"</strong>.
+      Tus fotos se procesan en tu ordenador y FotoVault Pro no borra archivos sin tu permiso. <a href="#faq" style="color:var(--teal)">Ver más →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="num">3</div><div class="lbl" data-i18n="stat-1">Modos de trabajo</div></div>
+  <div class="stat"><div class="num">SHA-256</div><div class="lbl" data-i18n="stat-2">Detección exacta de duplicados</div></div>
+  <div class="stat"><div class="num">pHash</div><div class="lbl" data-i18n="stat-3">Detección de similares</div></div>
+  <div class="stat"><div class="num">HEIC</div><div class="lbl" data-i18n="stat-4">Conversión iPhone nativa</div></div>
+  <div class="stat"><div class="num">0</div><div class="lbl" data-i18n="stat-5">Archivos borrados</div></div>
+</div>
+
+<!-- SCREENSHOTS -->
+<section class="screenshots" id="capturas">
+  <p class="section-label" data-i18n="ss-label">Capturas de pantalla</p>
+  <h2 data-i18n="ss-h2">Mira FotoVault Pro en acción</h2>
+  <p class="sub" data-i18n="ss-sub">Interfaz clara e intuitiva, con estadísticas en tiempo real</p>
+  <div class="screenshots-grid">
+    <img src="img/screenshot1.png" alt="Pantalla de bienvenida y guía de primeros pasos" loading="lazy" />
+    <img src="img/screenshot2.png" alt="Proceso de copia con estadísticas en tiempo real" loading="lazy" />
+    <img src="img/screenshot3.png" alt="Detección de borrosas, rotación de vídeo y papelera Android" loading="lazy" />
+    <img src="img/screenshot4.png" alt="Resumen completado: 215 archivos, 161 movidos, 54 similares detectados" loading="lazy" />
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="caracteristicas">
+  <p class="section-label" data-i18n="feat-label">Características</p>
+  <h2 data-i18n="feat-h2">Todo lo que necesitas para tu colección</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3 data-i18n="f1-t">Organización automática por fecha</h3>
+      <p data-i18n="f1-p">Crea carpetas por año y mes a partir de los metadatos EXIF de cada foto o vídeo.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <h3 data-i18n="f2-t">Detección de duplicados exactos</h3>
+      <p data-i18n="f2-p">Compara archivos byte a byte con SHA-256. Cero falsos positivos.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🖼️</div>
+      <h3 data-i18n="f3-t">Imágenes similares (pHash)</h3>
+      <p data-i18n="f3-p">Encuentra fotos casi idénticas aunque tengan diferente nombre o tamaño.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌫️</div>
+      <h3 data-i18n="f4-t">Detección de fotos borrosas</h3>
+      <p data-i18n="f4-p">Identifica imágenes sin foco y las separa automáticamente para revisión.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3 data-i18n="f5-t">Conversión HEIC / HEIF</h3>
+      <p data-i18n="f5-p">Convierte el formato nativo de iPhone a JPG compatible con cualquier sistema.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <h3 data-i18n="f6-t">Corrección de rotación</h3>
+      <p data-i18n="f6-p">Corrige automáticamente vídeos e imágenes girados sin perder calidad.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗑️</div>
+      <h3 data-i18n="f7-t">Papelera Android</h3>
+      <p data-i18n="f7-p">Detecta los archivos de la papelera oculta de dispositivos Android para que puedas revisarlos.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <h3 data-i18n="f8-t">Informe PDF</h3>
+      <p data-i18n="f8-p">Genera un reporte completo de todo lo que ha hecho la herramienta en cada sesión.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚙️</div>
+      <h3 data-i18n="f9-t">3 modos de trabajo</h3>
+      <p data-i18n-html="f9-p"><strong>Mover, Copiar o Simular</strong> — prueba sin riesgo antes de tocar nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGELOG -->
+<section class="changelog" id="novedades">
+  <p class="section-label" data-i18n="cl-label">Historial de versiones</p>
+  <h2 data-i18n="cl-h2">Siempre mejorando</h2>
+  <p class="sub" data-i18n="cl-sub">FotoVault Pro se actualiza regularmente con nuevas funciones y correcciones</p>
+  <div class="changelog-list">
+
+    <div class="cl-entry latest">
+      <div class="cl-version">v10.3.3 <span class="cl-badge-new" data-i18n="cl-new">NUEVO</span></div>
+      <div class="cl-content">
+        <div class="cl-title" data-i18n="cl-v1033-title">Correcciones y mejoras sobre v10.3.2</div>
+        <ul class="cl-items">
+          <li data-i18n="cl-v1033-li1">Rotación de vídeo mucho más rápida: los vídeos grandes ya no se re-codifican innecesariamente.</li>
+          <li data-i18n="cl-v1033-li2">Nueva barra de progreso al rotar vídeos, con porcentaje en tiempo real.</li>
+          <li data-i18n="cl-v1033-li3">Popup de reseña en la versión DEMO para valorar la app fácilmente.</li>
+          <li data-i18n="cl-v1033-li4">Mejoras de rendimiento y estabilidad.</li>
+        </ul>
+      </div>
+      <div class="cl-date" data-i18n="cl-jul26">Julio 2026</div>
+    </div>
+
+    <div class="cl-entry">
+      <div class="cl-version">v10.3.0</div>
+      <div class="cl-content">
+        <div class="cl-title" data-i18n="cl-v1030-title">Nuevos idiomas: Francés, Alemán, Italiano y Portugués</div>
+        <ul class="cl-items">
+          <li data-i18n="cl-v1030-li1">Interfaz traducida al 100% en 6 idiomas (ES, EN, FR, DE, IT, PT) — 441 textos verificados</li>
+          <li data-i18n="cl-v1030-li2">Wizard "Guía de primeros pasos" completo en todos los idiomas</li>
+          <li data-i18n="cl-v1030-li3">Menús, tooltips, mensajes de log y diálogos de duplicados/similares traducidos</li>
+        </ul>
+      </div>
+      <div class="cl-date" data-i18n="cl-jun26">Junio 2026</div>
+    </div>
+
+    <div class="cl-entry">
+      <div class="cl-version">v10.2.2</div>
+      <div class="cl-content">
+        <div class="cl-title" data-i18n="cl-v1022-title">Correcciones menores</div>
+        <ul class="cl-items">
+          <li data-i18n="cl-v1022-li1">Precio de la licencia 30 días corregido en el banner (sin "/mes")</li>
+          <li data-i18n="cl-v1022-li2">Registro (log) movido a %LOCALAPPDATA% en lugar del Escritorio</li>
+          <li data-i18n="cl-v1022-li3">Eliminada ventana de consola residual al iniciar</li>
+        </ul>
+      </div>
+      <div class="cl-date" data-i18n="cl-jun26">Junio 2026</div>
+    </div>
+
+    <div class="cl-entry">
+      <div class="cl-version">v10.2.1</div>
+      <div class="cl-content">
+        <div class="cl-title" data-i18n="cl-v1021-title">Correcciones y mejoras de rendimiento</div>
+        <ul class="cl-items">
+          <li data-i18n="cl-v1021-li1">Subcarpetas internas ya no se escanean como origen (falsos duplicados corregidos)</li>
+          <li data-i18n="cl-v1021-li2">Rotación de vídeo iPhone hasta 15× más rápida con ffmpeg ultrafast</li>
+          <li data-i18n="cl-v1021-li3">Licencia estable aunque cambies de red o uses VPN</li>
+          <li data-i18n="cl-v1021-li4">Archivos .IMG_xxx / .VID_xxx de Google y Android procesados correctamente</li>
+          <li data-i18n="cl-v1021-li5">Umbral de borrosas ajustado a 8.0 · Icono de escritorio marcado por defecto</li>
+        </ul>
+      </div>
+      <div class="cl-date" data-i18n="cl-jun26">Junio 2026</div>
+    </div>
+
+    <div class="cl-entry">
+      <div class="cl-version">v10.1.1</div>
+      <div class="cl-content">
+        <div class="cl-title" data-i18n="cl-v1011-title">Corrección del asistente de inicio</div>
+        <ul class="cl-items">
+          <li data-i18n="cl-v1011-li1">Solucionado error en el wizard de primeros pasos</li>
+          <li data-i18n="cl-v1011-li2">Mejoras en la conversión HEIC en Windows 11</li>
+        </ul>
+      </div>
+      <div class="cl-date" data-i18n="cl-may26">Mayo 2026</div>
+    </div>
+
+    <div class="cl-entry">
+      <div class="cl-version">v10.0.0</div>
+      <div class="cl-content">
+        <div class="cl-title" data-i18n="cl-v1000-title">Rediseño completo de la interfaz</div>
+        <ul class="cl-items">
+          <li data-i18n="cl-v1000-li1">Nueva interfaz bilingüe (ES / EN)</li>
+          <li data-i18n="cl-v1000-li2">Detección de fotos borrosas incorporada</li>
+          <li data-i18n="cl-v1000-li3">Informe PDF al finalizar cada sesión</li>
+          <li data-i18n="cl-v1000-li4">Modo Simular para previsualizar sin riesgo</li>
+        </ul>
+      </div>
+      <div class="cl-date" data-i18n="cl-apr26">Abril 2026</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="precios">
+  <p class="section-label" data-i18n="pr-label">Precios</p>
+  <h2 data-i18n="pr-h2">Elige tu licencia</h2>
+  <p class="sub" data-i18n="pr-sub">Empieza gratis con la demo, sin tarjeta de crédito</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <div class="plan" data-i18n="p1-plan">Demo gratuita</div>
+      <div class="amount">€0</div>
+      <div class="desc" data-i18n="p1-desc">Prueba todas las funciones, sin límite de tiempo, organizando hasta 200 archivos.</div>
+      <ul>
+        <li data-i18n="p1-li1">Todas las funciones incluidas</li>
+        <li data-i18n="p1-li2">Sin registro</li>
+        <li>Windows 10/11 (64‑bit)</li>
+        <li data-i18n="p1-li4">Modo Simular para ver sin riesgo</li>
+      </ul>
+      <a class="btn-price outline" href="https://github.com/znorit/organizador-fotos-releases/releases/latest/download/FotoVaultPro_DEMO_Setup.exe" data-i18n="p1-btn">
+        ⬇ Descargar Demo
+      </a>
+    </div>
+    <div class="price-card featured">
+      <div class="badge-popular" data-i18n="badge-popular">Mejor valor</div>
+      <div class="plan" data-i18n="p2-plan">Licencia permanente (pago único)</div>
+      <div class="amount">19,99 €</div>
+      <div class="desc" data-i18n="p2-desc">Pago único · Actualizaciones futuras incluidas</div>
+      <ul>
+        <li data-i18n="p2-li1">Sin fecha de caducidad</li>
+        <li data-i18n="p2-li2">Actualizaciones incluidas</li>
+        <li data-i18n="p2-li3">Sin suscripción</li>
+        <li data-i18n="p2-li4">Soporte por email</li>
+        <li>1 PC</li>
+      </ul>
+      <a class="btn-price" href="https://payhip.com/b/yMA9w" target="_blank" rel="noopener" data-i18n="p2-btn">
+        Comprar licencia permanente — 19,99 €
+      </a>
+    </div>
+    <div class="price-card">
+      <div class="plan" data-i18n="p3-plan">Licencia 30 días</div>
+      <div class="amount">2,99 €</div>
+      <div class="desc" data-i18n="p3-desc">Pago único · Acceso completo durante 30 días</div>
+      <ul>
+        <li data-i18n="p1-li1">Todas las funciones incluidas</li>
+        <li data-i18n="p3-li2">Válida 30 días desde la activación</li>
+        <li data-i18n="p2-li3">Sin pagos recurrentes</li>
+        <li data-i18n="p3-li4">Descarga inmediata tras el pago</li>
+        <li data-i18n="p2-li4">Soporte por email</li>
+          <li>1 PC</li>
+      </ul>
+      <a class="btn-price outline" href="https://payhip.com/b/hKzdB" target="_blank" rel="noopener" data-i18n="p3-btn">
+        Obtener licencia 30 días
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2 data-i18n="faq-h2">Preguntas frecuentes</h2>
+  <div class="faq-list">
+
+    <details>
+      <summary data-i18n="faq-q1">Windows me muestra "Windows protegió su equipo". ¿Es seguro?</summary>
+      <div class="faq-body" data-i18n-html="faq-a1">
+        Sí, es completamente seguro. Este aviso aparece en <strong>cualquier software independiente</strong> que no tenga un certificado de firma de código (que es muy caro). Para continuar:
+        <ol>
+          <li>Haz clic en <strong>"Más información"</strong></li>
+          <li>Luego en <strong>"Ejecutar de todas formas"</strong></li>
+        </ol>
+        FotoVault Pro no accede a internet, no recopila datos y nunca borra archivos sin tu permiso.
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq-q2">¿FotoVault Pro puede borrar mis fotos sin que yo lo sepa?</summary>
+      <div class="faq-body" data-i18n-html="faq-a2">
+        No. El programa <strong>nunca borra archivos del origen</strong>. En modo Mover, traslada el archivo; en modo Copiar, mantiene el original intacto. Además, el <strong>Modo Simular</strong> te permite ver exactamente qué haría antes de ejecutar nada.
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq-q3">¿Funciona con fotos de iPhone (HEIC)?</summary>
+      <div class="faq-body" data-i18n="faq-a3">
+        Sí. FotoVault Pro convierte automáticamente los archivos HEIC/HEIF de iPhone a JPG estándar, sin necesidad de software adicional.
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq-q4">¿Necesito instalar Python, .NET u otro programa?</summary>
+      <div class="faq-body" data-i18n-html="faq-a4">
+        No. FotoVault Pro es un ejecutable <strong>autónomo</strong>. No requiere ningún software adicional ni conexión a internet.
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq-q5">¿Cuál es la diferencia entre la demo y la versión completa?</summary>
+      <div class="faq-body" data-i18n="faq-a5">
+        La demo incluye todas las funciones del programa. La licencia desbloquea el uso sin restricciones para uso profesional o comercial y te da acceso a futuras versiones sin coste adicional.
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq-q6">¿Cómo compro la licencia?</summary>
+      <div class="faq-body" data-i18n-html="faq-a6">
+        Es inmediato y sin registro previo. Haz clic en el botón de compra y serás redirigido a la página de pago seguro (Payhip). Una vez completado el pago, <strong>la aplicación y tu licencia se descargan automáticamente</strong> desde esa misma página. No necesitas contactar con nadie ni esperar ningún email.
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA BOTTOM -->
+<section class="cta-bottom">
+  <h2 data-i18n="cta-h2">¿Listo para ordenar tu colección de una vez?</h2>
+  <p data-i18n="cta-p">Descarga la demo gratis ahora. Sin registro, sin tarjeta, sin límite de tiempo.</p>
+  <div style="margin:1.2rem 0 0.5rem">
+      <a class="btn-primary" data-i18n="hero-demo-btn" href="https://github.com/znorit/organizador-fotos-releases/releases/latest/download/FotoVaultPro_DEMO_Setup.exe">⬇ Descargar demo gratuita para Windows</a>
+      <p style="margin:0.6rem 0 0" data-i18n="hero-demo-note">Sin registro · Sin tarjeta · Windows 10/11</p>
+      <p style="margin:0.4rem 0 0" data-i18n-html="hero-demo-links"><a href="#precios">Ver licencias</a> · <a href="https://apps.microsoft.com/detail/9pnrnc9872l6" target="_blank" rel="noopener">También disponible en Microsoft Store</a></p>
+    </div>
+    <div class="dl-group">
+    <a class="dl-btn" href="https://github.com/znorit/organizador-fotos-releases/releases/latest/download/FotoVaultPro_DEMO_Setup.exe">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#1b1f23"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      <div class="dl-btn-text">
+        <span class="dl-btn-sub" data-i18n="dl-free-on">Descargar Demo Gratis en</span>
+        <span class="dl-btn-main">GitHub</span>
+      </div>
+    </a>
+    <div class="dl-or">o</div>
+    <a class="dl-btn" href="https://apps.microsoft.com/detail/9PNRNC9872L6" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 21 21" fill="none"><rect x="0" y="0" width="10" height="10" fill="#f25022"/><rect x="11" y="0" width="10" height="10" fill="#7fba00"/><rect x="0" y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>
+      <div class="dl-btn-text">
+        <span class="dl-btn-sub" data-i18n="dl-free-on">Descargar Demo Gratis en</span>
+        <span class="dl-btn-main">Microsoft Store</span>
+      </div>
+    </a>
+  </div>
+  <div class="hero-meta" style="margin-top:1rem">
+    <span>Windows 10 / 11 (64‑bit)</span>
+    <span>Sin dependencias</span>
+    <span>Desarrollado por Javier Bocu</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 FotoVault Pro · Desarrollado por Javier Bocu</div>
+  <div style="display:flex;gap:1.5rem">
+    <a href="mailto:fotovaultpro@gmail.com">fotovaultpro@gmail.com</a>
+    <a href="https://github.com/znorit/fotovault-pro">GitHub</a>
+  </div>
+</footer>
+
+<script>
+const TRANSLATIONS = {
+  es: {
+    "nav-features":     "Funciones",
+    "nav-screenshots":  "Capturas",
+    "nav-whats-new":    "Novedades",
+    "nav-pricing":      "Precios",
+    "nav-download":     "Descargar Demo",
+    "dl-free-on":       "Descargar Demo Gratis en",
+    "hero-badge":       "✦ Versión 10.3.3 · Windows 10/11",
+    "hero-h1":          "Organiza y protege<br /><span>tus recuerdos</span>, sin perder nada",
+    "hero-p":           "FotoVault Pro clasifica automáticamente miles de fotos y vídeos por fecha, separa duplicados, similares y borrosas en carpetas aparte, convierte HEIC y corrige rotaciones. <strong>Nunca elimina ningún archivo.</strong>",
+    "meta-1":           "No necesita instalar nada más",
+    "meta-2":           "No borra tus archivos",
+    "meta-3":           "6 idiomas disponibles",
+    "meta-4":           "Sin pagos recurrentes",
+    "security-notice":  "<strong>¿Windows muestra un aviso de seguridad?</strong> Es normal en software independiente. Haz clic en <strong>\"Más información\"</strong> y luego en <strong>\"Ejecutar de todas formas\"</strong>. Privacidad en tu ordenador. <a href=\"#faq\" style=\"color:var(--teal)\">Ver más →</a>",
+    "stat-1":           "Modos de trabajo",
+    "stat-2":           "Detección exacta de duplicados",
+    "stat-3":           "Detección de similares",
+    "stat-4":           "Conversión iPhone nativa",
+    "stat-5":           "Archivos borrados",
+    "hero-demo-btn": "⬇ Descargar demo gratuita para Windows",
+    "hero-demo-note": "Sin registro · Sin tarjeta · Windows 10/11",
+    "hero-demo-links": "<a href=\"#precios\">Ver licencias</a> · <a href=\"https://apps.microsoft.com/detail/9pnrnc9872l6\" target=\"_blank\" rel=\"noopener\">También disponible en Microsoft Store</a>",
+    "ss-label":         "Capturas de pantalla",
+    "ss-h2":            "Mira FotoVault Pro en acción",
+    "ss-sub":           "Interfaz clara e intuitiva, con estadísticas en tiempo real",
+    "feat-label":       "Características",
+    "feat-h2":          "Todo lo que necesitas para tu colección",
+    "f1-t":             "Organización automática por fecha",
+    "f1-p":             "Crea carpetas por año y mes a partir de los metadatos EXIF de cada foto o vídeo.",
+    "f2-t":             "Detección de duplicados exactos",
+    "f2-p":             "Compara archivos byte a byte con SHA-256. Cero falsos positivos.",
+    "f3-t":             "Imágenes similares (pHash)",
+    "f3-p":             "Encuentra fotos casi idénticas aunque tengan diferente nombre o tamaño.",
+    "f4-t":             "Detección de fotos borrosas",
+    "f4-p":             "Identifica imágenes sin foco y las separa automáticamente para revisión.",
+    "f5-t":             "Conversión HEIC / HEIF",
+    "f5-p":             "Convierte el formato nativo de iPhone a JPG compatible con cualquier sistema.",
+    "f6-t":             "Corrección de rotación",
+    "f6-p":             "Corrige automáticamente vídeos e imágenes girados sin perder calidad.",
+    "f7-t":             "Papelera Android",
+    "f7-p":             "Detecta los archivos de la papelera oculta de dispositivos Android para que puedas revisarlos.",
+    "f8-t":             "Informe PDF",
+    "f8-p":             "Genera un reporte completo de todo lo que ha hecho la herramienta en cada sesión.",
+    "f9-t":             "3 modos de trabajo",
+    "f9-p":             "<strong>Mover, Copiar o Simular</strong> — prueba sin riesgo antes de tocar nada.",
+    "cl-label":         "Historial de versiones",
+    "cl-h2":            "Siempre mejorando",
+    "cl-sub":           "FotoVault Pro se actualiza regularmente con nuevas funciones y correcciones",
+    "pr-label":         "Precios",
+    "pr-h2":            "Elige tu licencia",
+    "pr-sub":           "Empieza gratis con la demo, sin tarjeta de crédito",
+    "p1-plan":          "Demo gratuita",
+    "p1-desc":          "Prueba todas las funciones, sin límite de tiempo, organizando hasta 200 archivos.",
+    "p1-li1":           "Todas las funciones incluidas",
+    "p1-li2":           "Sin registro",
+    "p1-li4":           "Modo Simular para ver sin riesgo",
+    "p1-btn":           "⬇ Descargar Demo",
+    "badge-popular":    "Mejor valor",
+    "p2-plan":          "Licencia permanente (pago único)",
+    "p2-desc":          "Pago único · Actualizaciones futuras incluidas",
+    "p2-li1":           "Sin fecha de caducidad",
+    "p2-li2":           "Actualizaciones incluidas",
+    "p2-li3":           "Sin suscripción",
+    "p2-li4":           "Soporte por email",
+    "p2-btn":           "Comprar licencia permanente — 19,99 €",
+    "p3-plan":          "Licencia 30 días",
+    "p3-desc":          "Pago único · Acceso completo durante 30 días",
+    "p3-li2":           "Válida 30 días desde la activación",
+    "p3-li4":           "Descarga inmediata tras el pago",
+    "p3-btn":           "Obtener licencia 30 días",
+    "faq-h2":           "Preguntas frecuentes",
+    "faq-q1":           "Windows me muestra \"Windows protegió su equipo\". ¿Es seguro?",
+    "faq-a1":           "Sí, es completamente seguro. Este aviso aparece en <strong>cualquier software independiente</strong> que no tenga un certificado de firma de código (que es muy caro). Para continuar:<ol><li>Haz clic en <strong>\"Más información\"</strong></li><li>Luego en <strong>\"Ejecutar de todas formas\"</strong></li></ol>FotoVault Pro no accede a internet, no recopila datos y nunca borra archivos sin tu permiso.",
+    "faq-q2":           "¿FotoVault Pro puede borrar mis fotos sin que yo lo sepa?",
+    "faq-a2":           "No. El programa <strong>nunca borra archivos del origen</strong>. En modo Mover, traslada el archivo; en modo Copiar, mantiene el original intacto. Además, el <strong>Modo Simular</strong> te permite ver exactamente qué haría antes de ejecutar nada.",
+    "faq-q3":           "¿Funciona con fotos de iPhone (HEIC)?",
+    "faq-a3":           "Sí. FotoVault Pro convierte automáticamente los archivos HEIC/HEIF de iPhone a JPG estándar, sin necesidad de software adicional.",
+    "faq-q4":           "¿Necesito instalar Python, .NET u otro programa?",
+    "faq-a4":           "No. FotoVault Pro es un ejecutable <strong>autónomo</strong>. No requiere ningún software adicional ni conexión a internet.",
+    "faq-q5":           "¿Cuál es la diferencia entre la demo y la versión completa?",
+    "faq-a5": "La demo incluye todas las funciones y permite organizar hasta 200 archivos, sin límite de tiempo. La licencia elimina ese límite. La licencia permanente incluye las actualizaciones futuras; la de 30 días incluye las actualizaciones mientras esté activa. Soporte: <a href=\"mailto:fotovaultpro@gmail.com\">fotovaultpro@gmail.com</a>.",
+    "faq-q6":           "¿Cómo compro la licencia?",
+    "faq-a6":           "Es inmediato y sin registro previo. Haz clic en el botón de compra y serás redirigido a la página de pago seguro (Payhip). Una vez completado el pago, <strong>la aplicación y tu licencia se descargan automáticamente</strong> desde esa misma página. No necesitas contactar con nadie ni esperar ningún email.",
+    "cta-h2":           "¿Listo para ordenar tu colección de una vez?",
+    "cta-p":            "Descarga la demo gratis ahora. Sin registro, sin tarjeta, sin límite de tiempo.",
+    "cl-new":           "NUEVO",
+    "cl-jul26":         "Julio 2026",
+    "cl-jun26":         "Junio 2026",
+    "cl-may26":         "Mayo 2026",
+    "cl-apr26":         "Abril 2026",
+    "cl-v1033-title":   "Correcciones y mejoras sobre v10.3.2",
+    "cl-v1033-li1":     "Rotación de vídeo mucho más rápida: los vídeos grandes ya no se re-codifican innecesariamente.",
+    "cl-v1033-li2":     "Nueva barra de progreso al rotar vídeos, con porcentaje en tiempo real.",
+    "cl-v1033-li3":     "Popup de reseña en la versión DEMO para valorar la app fácilmente.",
+    "cl-v1033-li4":     "Mejoras de rendimiento y estabilidad.",
+    "cl-v1032-title":   "Rendimiento de vídeo, barra de progreso y popup de reseña",
+    "cl-v1032-li1":     "Rotación de vídeo mucho más rápida: los vídeos 4K y clips largos ya no se re-codifican innecesariamente.",
+    "cl-v1032-li2":     "Nueva barra de progreso al corregir rotaciones, con porcentaje en tiempo real.",
+    "cl-v1032-li3":     "Popup de reseña para valorar la app fácilmente tras organizar tus archivos.",
+    "cl-v1032-li4":     "Mejoras de rendimiento y estabilidad.",
+    "cl-v1030-title":   "Nuevos idiomas: Francés, Alemán, Italiano y Portugués",
+    "cl-v1030-li1":     "Interfaz traducida al 100% en 6 idiomas (ES, EN, FR, DE, IT, PT) — 441 textos verificados",
+    "cl-v1030-li2":     "Wizard \"Guía de primeros pasos\" completo en todos los idiomas",
+    "cl-v1030-li3":     "Menús, tooltips, mensajes de log y diálogos de duplicados/similares traducidos",
+    "cl-v1022-title":   "Correcciones menores",
+    "cl-v1022-li1":     "Precio de la licencia 30 días corregido en el banner (sin \"/mes\")",
+    "cl-v1022-li2":     "Registro (log) movido a %LOCALAPPDATA% en lugar del Escritorio",
+    "cl-v1022-li3":     "Eliminada ventana de consola residual al iniciar",
+    "cl-v1021-title":   "Correcciones y mejoras de rendimiento",
+    "cl-v1021-li1":     "Subcarpetas internas ya no se escanean como origen (falsos duplicados corregidos)",
+    "cl-v1021-li2":     "Rotación de vídeo iPhone hasta 15× más rápida con ffmpeg ultrafast",
+    "cl-v1021-li3":     "Licencia estable aunque cambies de red o uses VPN",
+    "cl-v1021-li4":     "Archivos .IMG_xxx / .VID_xxx de Google y Android procesados correctamente",
+    "cl-v1021-li5":     "Umbral de borrosas ajustado a 8.0 · Icono de escritorio marcado por defecto",
+    "cl-v1011-title":   "Corrección del asistente de inicio",
+    "cl-v1011-li1":     "Solucionado error en el wizard de primeros pasos",
+    "cl-v1011-li2":     "Mejoras en la conversión HEIC en Windows 11",
+    "cl-v1000-title":   "Rediseño completo de la interfaz",
+    "cl-v1000-li1":     "Nueva interfaz bilingüe (ES / EN)",
+    "cl-v1000-li2":     "Detección de fotos borrosas incorporada",
+    "cl-v1000-li3":     "Informe PDF al finalizar cada sesión",
+    "cl-v1000-li4":     "Modo Simular para previsualizar sin riesgo"
+  },
+  en: {
+    "nav-features":     "Features",
+    "nav-screenshots":  "Screenshots",
+    "nav-whats-new":    "What's New",
+    "nav-pricing":      "Pricing",
+    "nav-download":     "Download Demo",
+    "dl-free-on":       "Download Free Demo on",
+    "hero-badge":       "✦ Version 10.3.3 · Windows 10/11",
+    "hero-h1":          "Organize and protect<br /><span>your memories</span>, without losing anything",
+    "hero-p":           "FotoVault Pro automatically sorts thousands of photos and videos by date, separates duplicates, similar shots and blurry images into separate folders, converts HEIC and fixes rotations. <strong>It never deletes any file.</strong>",
+    "meta-1":           "No dependencies required",
+    "meta-2":           "Never deletes your files",
+    "meta-3":           "6 languages available",
+    "meta-4":           "No recurring payments",
+    "security-notice":  "<strong>Windows showing a security warning?</strong> This is normal for independent software. Click <strong>\"More info\"</strong> and then <strong>\"Run anyway\"</strong>. Your privacy Your photos are processed on your computer and FotoVault Pro does not delete files without your permission. <a href=\"#faq\" style=\"color:var(--teal)\">Learn more →</a>",
+    "stat-1":           "Work modes",
+    "stat-2":           "Exact duplicate detection",
+    "stat-3":           "Similar image detection",
+    "stat-4":           "Native iPhone conversion",
+    "stat-5":           "Files deleted",
+    "hero-demo-btn": "⬇ Download the free demo for Windows",
+    "hero-demo-note": "No sign-up · No card · Windows 10/11",
+    "hero-demo-links": "<a href=\"#precios\">View licences</a> · <a href=\"https://apps.microsoft.com/detail/9pnrnc9872l6\" target=\"_blank\" rel=\"noopener\">Also available on Microsoft Store</a>",
+    "ss-label":         "Screenshots",
+    "ss-h2":            "See FotoVault Pro in action",
+    "ss-sub":           "Clean and intuitive interface, with real-time statistics",
+    "feat-label":       "Features",
+    "feat-h2":          "Everything you need for your collection",
+    "f1-t":             "Automatic date-based organization",
+    "f1-p":             "Creates folders by year and month from the EXIF metadata of each photo or video.",
+    "f2-t":             "Exact duplicate detection",
+    "f2-p":             "Compares files byte by byte with SHA-256. Zero false positives.",
+    "f3-t":             "Similar images (pHash)",
+    "f3-p":             "Finds nearly identical photos even if they have different names or sizes.",
+    "f4-t":             "Blurry photo detection",
+    "f4-p":             "Identifies out-of-focus images and automatically separates them for review.",
+    "f5-t":             "HEIC / HEIF conversion",
+    "f5-p":             "Converts iPhone's native format to JPG compatible with any system.",
+    "f6-t":             "Rotation correction",
+    "f6-p":             "Automatically corrects rotated videos and images without quality loss.",
+    "f7-t":             "Android trash",
+    "f7-p":             "Detects hidden trash files from Android devices so you can review them.",
+    "f8-t":             "PDF report",
+    "f8-p":             "Generates a complete report of everything the tool did in each session.",
+    "f9-t":             "3 work modes",
+    "f9-p":             "<strong>Move, Copy or Simulate</strong> — test risk-free before touching anything.",
+    "cl-label":         "Version history",
+    "cl-h2":            "Always improving",
+    "cl-sub":           "FotoVault Pro is regularly updated with new features and fixes",
+    "pr-label":         "Pricing",
+    "pr-h2":            "Choose your license",
+    "pr-sub":           "Start free with the demo, no credit card needed",
+    "p1-plan":          "Free demo",
+    "p1-desc":          "Try all features with no time limit",
+    "p1-li1":           "All features included",
+    "p1-li2":           "No registration",
+    "p1-li4":           "Simulate mode to preview safely",
+    "p1-btn":           "⬇ Download Demo",
+    "badge-popular":    "Best value",
+    "p2-plan":          "Permanent licence (one-time payment)",
+    "p2-desc":          "One-time payment · Future updates included",
+    "p2-li1":           "Permanent license",
+    "p2-li2":           "Updates included",
+    "p2-li3":           "No subscription",
+    "p2-li4":           "Email support",
+    "p2-btn":           "Buy license — 19,99 €",
+    "p3-plan":          "30-day license",
+    "p3-desc":          "One-time payment · Full access for 30 days",
+    "p3-li2":           "Valid 30 days from activation",
+    "p3-li4":           "Instant download after payment",
+    "p3-btn":           "Get 30-day license",
+    "faq-h2":           "Frequently asked questions",
+    "faq-q1":           "Windows shows \"Windows protected your PC\". Is it safe?",
+    "faq-a1":           "Yes, it is completely safe. This warning appears with <strong>any independent software</strong> that doesn't have a code signing certificate (which is very expensive). To continue:<ol><li>Click <strong>\"More info\"</strong></li><li>Then click <strong>\"Run anyway\"</strong></li></ol>FotoVault Pro does not access the internet, does not collect data, and never deletes files without your permission.",
+    "faq-q2":           "Can FotoVault Pro delete my photos without me knowing?",
+    "faq-a2":           "No. The program <strong>never deletes files from the source</strong>. In Move mode it moves the file; in Copy mode it keeps the original intact. The <strong>Simulate mode</strong> also lets you see exactly what it would do before executing anything.",
+    "faq-q3":           "Does it work with iPhone photos (HEIC)?",
+    "faq-a3":           "Yes. FotoVault Pro automatically converts HEIC/HEIF files from iPhone to standard JPG, with no additional software needed.",
+    "faq-q4":           "Do I need to install Python, .NET or any other program?",
+    "faq-a4":           "No. FotoVault Pro is a <strong>standalone</strong> executable. It does not require any additional software or internet connection.",
+    "faq-q5":           "What is the difference between the demo and the full version?",
+    "faq-a5": "The demo includes all features and lets you organize up to 200 files, with no time limit. The licence removes that limit. The permanent licence includes future updates; the 30-day licence includes updates while it is active. Support: <a href=\"mailto:fotovaultpro@gmail.com\">fotovaultpro@gmail.com</a>.",
+    "faq-q6":           "How do I buy the license?",
+    "faq-a6":           "It's immediate and requires no prior registration. Click the purchase button and you'll be redirected to the secure payment page (Payhip). Once payment is complete, <strong>the app and your license download automatically</strong> from that same page. No need to contact anyone or wait for an email.",
+    "cta-h2":           "Ready to sort your collection once and for all?",
+    "cta-p":            "Download the free demo now. No registration, no credit card, no time limit.",
+    "cl-new":           "NEW",
+    "cl-jul26":         "July 2026",
+    "cl-jun26":         "June 2026",
+    "cl-may26":         "May 2026",
+    "cl-apr26":         "April 2026",
+    "cl-v1033-title":   "Fixes and improvements over v10.3.2",
+    "cl-v1033-li1":     "Much faster video rotation: large videos are no longer unnecessarily re-encoded.",
+    "cl-v1033-li2":     "New progress bar when rotating videos, with real-time percentage.",
+    "cl-v1033-li3":     "Review popup in the DEMO version to easily rate the app.",
+    "cl-v1033-li4":     "Performance and stability improvements.",
+    "cl-v1032-title":   "Video performance, progress bar and review popup",
+    "cl-v1032-li1":     "Much faster video rotation: 4K videos and long clips are no longer unnecessarily re-encoded.",
+    "cl-v1032-li2":     "New progress bar when correcting rotations, with real-time percentage.",
+    "cl-v1032-li3":     "Review popup to easily rate the app after organizing your files.",
+    "cl-v1032-li4":     "Performance and stability improvements.",
+    "cl-v1030-title":   "New languages: French, German, Italian and Portuguese",
+    "cl-v1030-li1":     "Interface 100% translated into 6 languages (ES, EN, FR, DE, IT, PT) — 441 verified strings",
+    "cl-v1030-li2":     "\"Getting started\" wizard fully translated in all languages",
+    "cl-v1030-li3":     "Menus, tooltips, log messages and duplicate/similar dialogs translated",
+    "cl-v1022-title":   "Minor fixes",
+    "cl-v1022-li1":     "30-day license price corrected in the banner (removed \"/month\")",
+    "cl-v1022-li2":     "Log file moved to %LOCALAPPDATA% instead of the Desktop",
+    "cl-v1022-li3":     "Removed residual console window on startup",
+    "cl-v1021-title":   "Bug fixes and performance improvements",
+    "cl-v1021-li1":     "Internal subfolders no longer scanned as source (false duplicates fixed)",
+    "cl-v1021-li2":     "iPhone video rotation up to 15× faster with ffmpeg ultrafast",
+    "cl-v1021-li3":     "License stable even when changing network or using VPN",
+    "cl-v1021-li4":     ".IMG_xxx / .VID_xxx files from Google and Android processed correctly",
+    "cl-v1021-li5":     "Blur threshold adjusted to 8.0 · Desktop icon checked by default",
+    "cl-v1011-title":   "Setup wizard fix",
+    "cl-v1011-li1":     "Fixed error in the getting-started wizard",
+    "cl-v1011-li2":     "Improved HEIC conversion on Windows 11",
+    "cl-v1000-title":   "Complete interface redesign",
+    "cl-v1000-li1":     "New bilingual interface (ES / EN)",
+    "cl-v1000-li2":     "Built-in blurry photo detection",
+    "cl-v1000-li3":     "PDF report generated at the end of each session",
+    "cl-v1000-li4":     "Simulate mode to preview without risk"
+  },
+  fr: {
+    "nav-features":     "Fonctionnalités",
+    "nav-screenshots":  "Captures",
+    "nav-whats-new":    "Nouveautés",
+    "nav-pricing":      "Tarifs",
+    "nav-download":     "Télécharger Demo",
+    "dl-free-on":       "Télécharger gratuitement sur",
+    "hero-badge":       "✦ Version 10.3.3 · Windows 10/11",
+    "hero-h1":          "Organisez et protégez<br /><span>vos souvenirs</span>, sans rien perdre",
+    "hero-p":           "FotoVault Pro trie automatiquement des milliers de photos et vidéos par date, sépare les doublons, similaires et flous dans des dossiers distincts, convertit HEIC et corrige les rotations. <strong>Il ne supprime jamais aucun fichier.</strong>",
+    "meta-1":           "Aucune dépendance requise",
+    "meta-2":           "Ne supprime pas vos fichiers",
+    "meta-3":           "6 langues disponibles",
+    "meta-4":           "Sans abonnement récurrent",
+    "security-notice":  "<strong>Windows affiche un avertissement de sécurité ?</strong> C'est normal pour les logiciels indépendants. Cliquez sur <strong>\"Informations complémentaires\"</strong> puis sur <strong>\"Exécuter quand même\"</strong>. Votre vie privée et vos photos sont totalement protégées. <a href=\"#faq\" style=\"color:var(--teal)\">En savoir plus →</a>",
+    "stat-1":           "Modes de travail",
+    "stat-2":           "Détection exacte des doublons",
+    "stat-3":           "Détection d'images similaires",
+    "stat-4":           "Conversion iPhone native",
+    "stat-5":           "Fichiers supprimés sans permission",
+    "ss-label":         "Captures d'écran",
+    "ss-h2":            "Découvrez FotoVault Pro en action",
+    "ss-sub":           "Interface claire et intuitive, avec statistiques en temps réel",
+    "feat-label":       "Fonctionnalités",
+    "feat-h2":          "Tout ce dont vous avez besoin pour votre collection",
+    "f1-t":             "Organisation automatique par date",
+    "f1-p":             "Crée des dossiers par année et mois à partir des métadonnées EXIF de chaque photo ou vidéo.",
+    "f2-t":             "Détection de doublons exacts",
+    "f2-p":             "Compare les fichiers octet par octet avec SHA-256. Zéro faux positif.",
+    "f3-t":             "Images similaires (pHash)",
+    "f3-p":             "Trouve des photos quasi identiques même si elles ont un nom ou une taille différents.",
+    "f4-t":             "Détection de photos floues",
+    "f4-p":             "Identifie les images floues et les sépare automatiquement pour révision.",
+    "f5-t":             "Conversion HEIC / HEIF",
+    "f5-p":             "Convertit le format natif iPhone en JPG compatible avec tout système.",
+    "f6-t":             "Correction de rotation",
+    "f6-p":             "Corrige automatiquement les vidéos et images pivotées sans perte de qualité.",
+    "f7-t":             "Corbeille Android",
+    "f7-p":             "Détecte les fichiers de la corbeille cachée des appareils Android pour que vous puissiez les vérifier..",
+    "f8-t":             "Rapport PDF",
+    "f8-p":             "Génère un rapport complet de tout ce que l'outil a effectué lors de chaque session.",
+    "f9-t":             "3 modes de travail",
+    "f9-p":             "<strong>Déplacer, Copier ou Simuler</strong> — testez sans risque avant de toucher quoi que ce soit.",
+    "cl-label":         "Historique des versions",
+    "cl-h2":            "Toujours en amélioration",
+    "cl-sub":           "FotoVault Pro est régulièrement mis à jour avec de nouvelles fonctionnalités et corrections",
+    "pr-label":         "Tarifs",
+    "pr-h2":            "Choisissez votre licence",
+    "pr-sub":           "Commencez gratuitement avec la démo, sans carte de crédit",
+    "p1-plan":          "Démo gratuite",
+    "p1-desc":          "Testez toutes les fonctionnalités sans limite de temps",
+    "p1-li1":           "Toutes les fonctionnalités incluses",
+    "p1-li2":           "Sans inscription",
+    "p1-li4":           "Mode Simuler pour voir sans risque",
+    "hero-demo-btn": "⬇ Télécharger la démo gratuite pour Windows", "hero-demo-links": "<a href=\"#precios\">Voir les licences</a> · <a href=\"https://apps.microsoft.com/detail/9pnrnc9872l6\" target=\"_blank\" rel=\"noopener\">Également disponible sur Microsoft Store</a>", "p1-btn":           "⬇ Télécharger la démo",
+    "badge-popular":    "Meilleur rapport",
+    "p2-plan":          "Licence permanente (paiement unique)",
+    "p2-desc":          "Paiement unique · Mises à jour futures incluses",
+    "p2-li1":           "Sans date d'expiration",
+    "p2-li2":           "Mises à jour incluses pour toujours",
+    "p2-li3":           "Sans abonnement",
+    "p2-li4":           "Support par email",
+    "p2-btn":           "Acheter la licence permanente — 19,99 €",
+    "p3-plan":          "Licence 30 jours",
+    "p3-desc":          "Paiement unique · Accès complet pendant 30 jours",
+    "p3-li2":           "Valable 30 jours dès l'activation",
+    "p3-li4":           "Téléchargement immédiat après paiement",
+    "p3-btn":           "Obtenir la licence 30 jours",
+    "faq-h2":           "Questions fréquentes",
+    "faq-q1":           "Windows affiche \"Windows a protégé votre PC\". Est-ce sûr ?",
+    "faq-a1":           "Oui, c'est totalement sûr. Cet avertissement apparaît avec <strong>tout logiciel indépendant</strong> sans certificat de signature de code (très coûteux). Pour continuer :<ol><li>Cliquez sur <strong>\"Informations complémentaires\"</strong></li><li>Puis sur <strong>\"Exécuter quand même\"</strong></li></ol>FotoVault Pro n'accède pas à internet, ne collecte pas de données et ne supprime jamais de fichiers sans votre permission.",
+    "faq-q2":           "FotoVault Pro peut-il supprimer mes photos à mon insu ?",
+    "faq-a2":           "Non. Le programme <strong>ne supprime jamais les fichiers source</strong>. En mode Déplacer, il déplace le fichier ; en mode Copier, il garde l'original intact. De plus, le <strong>mode Simuler</strong> vous permet de voir exactement ce qu'il ferait avant d'exécuter quoi que ce soit.",
+    "faq-q3":           "Fonctionne-t-il avec les photos iPhone (HEIC) ?",
+    "faq-a3":           "Oui. FotoVault Pro convertit automatiquement les fichiers HEIC/HEIF d'iPhone en JPG standard, sans logiciel supplémentaire.",
+    "faq-q4":           "Dois-je installer Python, .NET ou un autre programme ?",
+    "faq-a4":           "Non. FotoVault Pro est un exécutable <strong>autonome</strong>. Il ne nécessite aucun logiciel supplémentaire ni connexion internet.",
+    "faq-q5":           "Quelle est la différence entre la démo et la version complète ?",
+    "faq-a5":           "La démo inclut toutes les fonctionnalités du programme. La licence débloque l'utilisation sans restrictions à des fins professionnelles ou commerciales et donne accès aux futures versions sans coût supplémentaire.",
+    "faq-q6":           "Comment acheter la licence ?",
+    "faq-a6":           "C'est immédiat et sans inscription préalable. Cliquez sur le bouton d'achat et vous serez redirigé vers la page de paiement sécurisé (Payhip). Une fois le paiement effectué, <strong>l'application et votre licence se téléchargent automatiquement</strong> depuis cette même page. Pas besoin de contacter qui que ce soit.",
+    "cta-h2":           "Prêt à organiser votre collection une bonne fois pour toutes ?",
+    "cta-p":            "Téléchargez la démo gratuitement maintenant. Sans inscription, sans carte, sans limite de temps.",
+    "cl-new":           "NOUVEAU",
+    "cl-jul26":         "Juillet 2026",
+    "cl-jun26":         "Juin 2026",
+    "cl-may26":         "Mai 2026",
+    "cl-apr26":         "Avril 2026",
+    "cl-v1033-title":   "Corrections et améliorations par rapport à v10.3.2",
+    "cl-v1033-li1":     "Rotation vidéo bien plus rapide : les grandes vidéos ne sont plus ré-encodées inutilement.",
+    "cl-v1033-li2":     "Nouvelle barre de progression lors de la rotation des vidéos, avec pourcentage en temps réel.",
+    "cl-v1033-li3":     "Popup d'avis dans la version DEMO pour noter facilement l'application.",
+    "cl-v1033-li4":     "Améliorations des performances et de la stabilité.",
+    "cl-v1032-title":   "Performances vidéo, barre de progression et popup d'avis",
+    "cl-v1032-li1":     "Rotation vidéo bien plus rapide : les vidéos 4K et les longs clips ne sont plus ré-encodés inutilement.",
+    "cl-v1032-li2":     "Nouvelle barre de progression lors de la correction des rotations, avec pourcentage en temps réel.",
+    "cl-v1032-li3":     "Popup d'avis pour noter facilement l'application après avoir organisé vos fichiers.",
+    "cl-v1032-li4":     "Améliorations des performances et de la stabilité.",
+    "cl-v1030-title":   "Nouvelles langues : Français, Allemand, Italien et Portugais",
+    "cl-v1030-li1":     "Interface traduite à 100 % en 6 langues (ES, EN, FR, DE, IT, PT) — 441 textes vérifiés",
+    "cl-v1030-li2":     "Assistant \"Guide de démarrage\" complet dans toutes les langues",
+    "cl-v1030-li3":     "Menus, infobulles, messages de journal et dialogues de doublons/similaires traduits",
+    "cl-v1022-title":   "Corrections mineures",
+    "cl-v1022-li1":     "Prix de la licence 30 jours corrigé dans la bannière (suppression de \"/mois\")",
+    "cl-v1022-li2":     "Journal déplacé vers %LOCALAPPDATA% au lieu du Bureau",
+    "cl-v1022-li3":     "Fenêtre de console résiduelle supprimée au démarrage",
+    "cl-v1021-title":   "Corrections et améliorations des performances",
+    "cl-v1021-li1":     "Les sous-dossiers internes ne sont plus scannés comme source (faux doublons corrigés)",
+    "cl-v1021-li2":     "Rotation vidéo iPhone jusqu'à 15× plus rapide avec ffmpeg ultrafast",
+    "cl-v1021-li3":     "Licence stable même en changeant de réseau ou en utilisant un VPN",
+    "cl-v1021-li4":     "Fichiers .IMG_xxx / .VID_xxx de Google et Android traités correctement",
+    "cl-v1021-li5":     "Seuil de flou ajusté à 8.0 · Icône bureau cochée par défaut",
+    "cl-v1011-title":   "Correction de l'assistant de démarrage",
+    "cl-v1011-li1":     "Erreur dans l'assistant de premiers pas corrigée",
+    "cl-v1011-li2":     "Améliorations de la conversion HEIC sous Windows 11",
+    "cl-v1000-title":   "Refonte complète de l'interface",
+    "cl-v1000-li1":     "Nouvelle interface bilingue (ES / EN)",
+    "cl-v1000-li2":     "Détection de photos floues intégrée",
+    "cl-v1000-li3":     "Rapport PDF généré à la fin de chaque session",
+    "cl-v1000-li4":     "Mode Simuler pour prévisualiser sans risque"
+  },
+  de: {
+    "nav-features":     "Funktionen",
+    "nav-screenshots":  "Screenshots",
+    "nav-whats-new":    "Neuigkeiten",
+    "nav-pricing":      "Preise",
+    "nav-download":     "Demo herunterladen",
+    "dl-free-on":       "Kostenlose Demo herunterladen auf",
+    "hero-badge":       "✦ Version 10.3.3 · Windows 10/11",
+    "hero-h1":          "Organisiere und schütze<br /><span>deine Erinnerungen</span>, ohne etwas zu verlieren",
+    "hero-p":           "FotoVault Pro sortiert automatisch tausende Fotos und Videos nach Datum, trennt Duplikate, ähnliche Bilder und unscharfe Fotos in separate Ordner, konvertiert HEIC und korrigiert Ausrichtungen. <strong>Es löscht niemals eine Datei.</strong>",
+    "meta-1":           "Keine Abhängigkeiten nötig",
+    "meta-2":           "Löscht keine Dateien",
+    "meta-3":           "6 Sprachen verfügbar",
+    "meta-4":           "Keine Abonnements",
+    "security-notice":  "<strong>Windows zeigt eine Sicherheitswarnung?</strong> Das ist bei unabhängiger Software normal. Klicke auf <strong>\"Weitere Informationen\"</strong> und dann auf <strong>\"Trotzdem ausführen\"</strong>. Deine Privatsphäre und deine Fotos sind vollständig geschützt. <a href=\"#faq\" style=\"color:var(--teal)\">Mehr erfahren →</a>",
+    "stat-1":           "Arbeitsmodi",
+    "stat-2":           "Exakte Duplikaterkennung",
+    "stat-3":           "Ähnliche Bilder erkennen",
+    "stat-4":           "Native iPhone-Konvertierung",
+    "stat-5":           "Gelöschte Dateien",
+    "hero-demo-btn": "⬇ Kostenlose Demo für Windows herunterladen",
+    "hero-demo-note": "Keine Registrierung · Keine Karte · Windows 10/11",
+    "hero-demo-links": "<a href=\"#precios\">Lizenzen ansehen</a> · <a href=\"https://apps.microsoft.com/detail/9pnrnc9872l6\" target=\"_blank\" rel=\"noopener\">Auch im Microsoft Store erhältlich</a>",
+    "ss-label":         "Screenshots",
+    "ss-h2":            "Sieh FotoVault Pro in Aktion",
+    "ss-sub":           "Klare und intuitive Oberfläche mit Echtzeit-Statistiken",
+    "feat-label":       "Funktionen",
+    "feat-h2":          "Alles, was du für deine Sammlung brauchst",
+    "f1-t":             "Automatische Datumsorganisation",
+    "f1-p":             "Erstellt Ordner nach Jahr und Monat aus den EXIF-Metadaten jedes Fotos oder Videos.",
+    "f2-t":             "Exakte Duplikaterkennung",
+    "f2-p":             "Vergleicht Dateien Byte für Byte mit SHA-256. Null Falschmeldungen.",
+    "f3-t":             "Ähnliche Bilder (pHash)",
+    "f3-p":             "Findet nahezu identische Fotos, auch wenn sie unterschiedliche Namen oder Größen haben.",
+    "f4-t":             "Erkennung unscharfer Fotos",
+    "f4-p":             "Erkennt unscharfe Bilder und trennt sie automatisch zur Überprüfung.",
+    "f5-t":             "HEIC / HEIF-Konvertierung",
+    "f5-p":             "Konvertiert das native iPhone-Format in systemkompatibles JPG.",
+    "f6-t":             "Ausrichtungskorrektur",
+    "f6-p":             "Korrigiert automatisch gedrehte Videos und Bilder ohne Qualitätsverlust.",
+    "f7-t":             "Android-Papierkorb",
+    "f7-p":             "Erkennt versteckte Papierkorb-Dateien von Android-Geräten, damit Sie sie überprüfen können.",
+    "f8-t":             "PDF-Bericht",
+    "f8-p":             "Erstellt einen vollständigen Bericht über alles, was das Tool in jeder Sitzung getan hat.",
+    "f9-t":             "3 Arbeitsmodi",
+    "f9-p":             "<strong>Verschieben, Kopieren oder Simulieren</strong> — teste risikofrei, bevor du etwas änderst.",
+    "cl-label":         "Versionsgeschichte",
+    "cl-h2":            "Immer besser",
+    "cl-sub":           "FotoVault Pro wird regelmäßig mit neuen Funktionen und Fehlerbehebungen aktualisiert",
+    "pr-label":         "Preise",
+    "pr-h2":            "Wähle deine Lizenz",
+    "pr-sub":           "Starte kostenlos mit der Demo, keine Kreditkarte erforderlich",
+    "p1-plan":          "Kostenlose Demo",
+    "p1-desc":          "Teste alle Funktionen ohne Zeitlimit",
+    "p1-li1":           "Alle Funktionen enthalten",
+    "p1-li2":           "Ohne Registrierung",
+    "p1-li4":           "Simulationsmodus zum risikofreien Vorschauen",
+    "p1-btn":           "⬇ Demo herunterladen",
+    "badge-popular":    "Bester Wert",
+    "p2-plan":          "Dauerlizenz (Einmalzahlung)",
+    "p2-desc":          "Einmalzahlung · Zukünftige Updates inklusive",
+    "p2-li1":           "Dauerhafte Lizenz",
+    "p2-li2":           "Updates inklusive",
+    "p2-li3":           "Kein Abonnement",
+    "p2-li4":           "E-Mail-Support",
+    "p2-btn":           "Dauerlizenz kaufen — 19,99 €",
+    "p3-plan":          "30-Tage-Lizenz",
+    "p3-desc":          "Einmalzahlung · Voller Zugang für 30 Tage",
+    "p3-li2":           "Gültig 30 Tage ab Aktivierung",
+    "p3-li4":           "Sofortiger Download nach Zahlung",
+    "p3-btn":           "30-Tage-Lizenz erhalten",
+    "faq-h2":           "Häufig gestellte Fragen",
+    "faq-q1":           "Windows zeigt \"Windows hat Ihren PC geschützt\". Ist das sicher?",
+    "faq-a1":           "Ja, es ist völlig sicher. Diese Warnung erscheint bei <strong>jeder unabhängigen Software</strong> ohne Code-Signing-Zertifikat (das sehr teuer ist). Um fortzufahren:<ol><li>Klicke auf <strong>\"Weitere Informationen\"</strong></li><li>Dann auf <strong>\"Trotzdem ausführen\"</strong></li></ol>FotoVault Pro greift nicht auf das Internet zu, sammelt keine Daten und löscht niemals Dateien ohne deine Erlaubnis.",
+    "faq-q2":           "Kann FotoVault Pro meine Fotos ohne mein Wissen löschen?",
+    "faq-a2":           "Nein. Das Programm <strong>löscht niemals Dateien aus der Quelle</strong>. Im Verschieben-Modus wird die Datei verschoben; im Kopieren-Modus bleibt das Original intakt. Der <strong>Simulations-Modus</strong> zeigt dir genau, was passieren würde, bevor etwas ausgeführt wird.",
+    "faq-q3":           "Funktioniert es mit iPhone-Fotos (HEIC)?",
+    "faq-a3":           "Ja. FotoVault Pro konvertiert automatisch HEIC/HEIF-Dateien vom iPhone in Standard-JPG, ohne zusätzliche Software.",
+    "faq-q4":           "Muss ich Python, .NET oder ein anderes Programm installieren?",
+    "faq-a4":           "Nein. FotoVault Pro ist eine <strong>eigenständige</strong> ausführbare Datei. Es benötigt keine zusätzliche Software oder Internetverbindung.",
+    "faq-q5":           "Was ist der Unterschied zwischen Demo und Vollversion?",
+    "faq-a5": "Die Demo enthält alle Funktionen und ermöglicht das Organisieren von bis zu 200 Dateien, ohne Zeitlimit. Die Lizenz hebt diese Grenze auf. Die Dauerlizenz enthält zukünftige Updates; die 30-Tage-Lizenz enthält Updates, solange sie aktiv ist. Support: <a href=\"mailto:fotovaultpro@gmail.com\">fotovaultpro@gmail.com</a>.",
+    "faq-q6":           "Wie kaufe ich die Lizenz?",
+    "faq-a6":           "Es ist sofort und ohne vorherige Registrierung. Klicke auf den Kaufen-Button und du wirst zur sicheren Zahlungsseite (Payhip) weitergeleitet. Nach Zahlungsabschluss <strong>wird die App und deine Lizenz automatisch heruntergeladen</strong>. Du musst niemanden kontaktieren oder auf eine E-Mail warten.",
+    "cta-h2":           "Bereit, deine Sammlung endlich zu ordnen?",
+    "cta-p":            "Lade jetzt die kostenlose Demo herunter. Ohne Registrierung, ohne Karte, ohne Zeitlimit.",
+    "cl-new":           "NEU",
+    "cl-jul26":         "Juli 2026",
+    "cl-jun26":         "Juni 2026",
+    "cl-may26":         "Mai 2026",
+    "cl-apr26":         "April 2026",
+    "cl-v1033-title":   "Korrekturen und Verbesserungen gegenüber v10.3.2",
+    "cl-v1033-li1":     "Viel schnellere Videodrehung: große Videos werden nicht mehr unnötig neu kodiert.",
+    "cl-v1033-li2":     "Neuer Fortschrittsbalken beim Drehen von Videos mit Echtzeit-Prozentanzeige.",
+    "cl-v1033-li3":     "Bewertungs-Popup in der DEMO-Version, um die App einfach zu bewerten.",
+    "cl-v1033-li4":     "Leistungs- und Stabilitätsverbesserungen.",
+    "cl-v1032-title":   "Video-Performance, Fortschrittsbalken und Bewertungs-Popup",
+    "cl-v1032-li1":     "Viel schnellere Videodrehung: 4K-Videos und lange Clips werden nicht mehr unnötig neu kodiert.",
+    "cl-v1032-li2":     "Neuer Fortschrittsbalken bei der Rotationskorrektur mit Echtzeit-Prozentanzeige.",
+    "cl-v1032-li3":     "Bewertungs-Popup, um die App nach dem Organisieren deiner Dateien einfach zu bewerten.",
+    "cl-v1032-li4":     "Leistungs- und Stabilitätsverbesserungen.",
+    "cl-v1030-title":   "Neue Sprachen: Französisch, Deutsch, Italienisch und Portugiesisch",
+    "cl-v1030-li1":     "Oberfläche zu 100 % in 6 Sprachen übersetzt (ES, EN, FR, DE, IT, PT) — 441 geprüfte Texte",
+    "cl-v1030-li2":     "Assistent \"Erste Schritte\" vollständig in allen Sprachen übersetzt",
+    "cl-v1030-li3":     "Menüs, Tooltips, Protokollmeldungen und Duplikat-/Ähnlichkeitsdialoge übersetzt",
+    "cl-v1022-title":   "Kleinere Korrekturen",
+    "cl-v1022-li1":     "Preis der 30-Tage-Lizenz im Banner korrigiert (\"/Monat\" entfernt)",
+    "cl-v1022-li2":     "Protokolldatei nach %LOCALAPPDATA% statt Desktop verschoben",
+    "cl-v1022-li3":     "Verbleibendes Konsolenfenster beim Start entfernt",
+    "cl-v1021-title":   "Fehlerbehebungen und Leistungsverbesserungen",
+    "cl-v1021-li1":     "Interne Unterordner werden nicht mehr als Quelle gescannt (falsche Duplikate behoben)",
+    "cl-v1021-li2":     "iPhone-Videodrehung bis zu 15× schneller mit ffmpeg ultrafast",
+    "cl-v1021-li3":     "Lizenz stabil auch bei Netzwerkwechsel oder VPN-Nutzung",
+    "cl-v1021-li4":     ".IMG_xxx / .VID_xxx Dateien von Google und Android korrekt verarbeitet",
+    "cl-v1021-li5":     "Unschärfeschwelle auf 8.0 angepasst · Desktop-Symbol standardmäßig markiert",
+    "cl-v1011-title":   "Korrektur des Einrichtungsassistenten",
+    "cl-v1011-li1":     "Fehler im Erste-Schritte-Assistenten behoben",
+    "cl-v1011-li2":     "Verbesserte HEIC-Konvertierung unter Windows 11",
+    "cl-v1000-title":   "Vollständige Neugestaltung der Oberfläche",
+    "cl-v1000-li1":     "Neue zweisprachige Oberfläche (ES / EN)",
+    "cl-v1000-li2":     "Integrierte Erkennung unscharfer Fotos",
+    "cl-v1000-li3":     "PDF-Bericht am Ende jeder Sitzung",
+    "cl-v1000-li4":     "Simulationsmodus zur risikofreien Vorschau"
+  },
+  it: {
+    "nav-features":     "Funzioni",
+    "nav-screenshots":  "Screenshot",
+    "nav-whats-new":    "Novità",
+    "nav-pricing":      "Prezzi",
+    "nav-download":     "Scarica Demo",
+    "dl-free-on":       "Scarica la Demo Gratis su",
+    "hero-badge":       "✦ Versione 10.3.3 · Windows 10/11",
+    "hero-h1":          "Organizza e proteggi<br /><span>i tuoi ricordi</span>, senza perdere nulla",
+    "hero-p":           "FotoVault Pro ordina automaticamente migliaia di foto e video per data, separa duplicati, simili e sfocate in cartelle diverse, converte HEIC e corregge le rotazioni. <strong>Non elimina mai nessun file.</strong>",
+    "meta-1":           "Nessuna dipendenza richiesta",
+    "meta-2":           "Non elimina i tuoi file",
+    "meta-3":           "6 lingue disponibili",
+    "meta-4":           "Nessun pagamento ricorrente",
+    "security-notice":  "<strong>Windows mostra un avviso di sicurezza?</strong> È normale per il software indipendente. Clicca su <strong>\"Ulteriori informazioni\"</strong> e poi su <strong>\"Esegui comunque\"</strong>. Le tue foto vengono elaborate sul tuo computer e FotoVault Pro non elimina file senza il tuo permesso. <a href=\"#faq\" style=\"color:var(--teal)\">Scopri di più →</a>",
+    "stat-1":           "Modalità di lavoro",
+    "stat-2":           "Rilevamento duplicati esatto",
+    "stat-3":           "Rilevamento immagini simili",
+    "stat-4":           "Conversione iPhone nativa",
+    "stat-5":           "File eliminati",
+    "hero-demo-btn": "⬇ Scarica la demo gratuita per Windows",
+    "hero-demo-note": "Nessuna registrazione · Nessuna carta · Windows 10/11",
+    "hero-demo-links": "<a href=\"#precios\">Vedi le licenze</a> · <a href=\"https://apps.microsoft.com/detail/9pnrnc9872l6\" target=\"_blank\" rel=\"noopener\">Disponibile anche su Microsoft Store</a>",
+    "ss-label":         "Screenshot",
+    "ss-h2":            "Guarda FotoVault Pro in azione",
+    "ss-sub":           "Interfaccia chiara e intuitiva, con statistiche in tempo reale",
+    "feat-label":       "Funzioni",
+    "feat-h2":          "Tutto ciò di cui hai bisogno per la tua collezione",
+    "f1-t":             "Organizzazione automatica per data",
+    "f1-p":             "Crea cartelle per anno e mese dai metadati EXIF di ogni foto o video.",
+    "f2-t":             "Rilevamento duplicati esatti",
+    "f2-p":             "Confronta i file byte per byte con SHA-256. Zero falsi positivi.",
+    "f3-t":             "Immagini simili (pHash)",
+    "f3-p":             "Trova foto quasi identiche anche se hanno nome o dimensioni diverse.",
+    "f4-t":             "Rilevamento foto sfocate",
+    "f4-p":             "Identifica le immagini sfocate e le separa automaticamente per la revisione.",
+    "f5-t":             "Conversione HEIC / HEIF",
+    "f5-p":             "Converte il formato nativo iPhone in JPG compatibile con qualsiasi sistema.",
+    "f6-t":             "Correzione rotazione",
+    "f6-p":             "Corregge automaticamente video e immagini ruotati senza perdita di qualità.",
+    "f7-t":             "Cestino Android",
+    "f7-p":             "Rileva i file del cestino nascosto dei dispositivi Android in modo da poterli verificare.",
+    "f8-t":             "Report PDF",
+    "f8-p":             "Genera un report completo di tutto ciò che lo strumento ha fatto in ogni sessione.",
+    "f9-t":             "3 modalità di lavoro",
+    "f9-p":             "<strong>Sposta, Copia o Simula</strong> — prova senza rischi prima di toccare qualcosa.",
+    "cl-label":         "Cronologia versioni",
+    "cl-h2":            "Sempre in miglioramento",
+    "cl-sub":           "FotoVault Pro viene aggiornato regolarmente con nuove funzioni e correzioni",
+    "pr-label":         "Prezzi",
+    "pr-h2":            "Scegli la tua licenza",
+    "pr-sub":           "Inizia gratis con la demo, senza carta di credito",
+    "p1-plan":          "Demo gratuita",
+    "p1-desc":          "Prova tutte le funzioni senza limiti di tempo",
+    "p1-li1":           "Tutte le funzioni incluse",
+    "p1-li2":           "Senza registrazione",
+    "p1-li4":           "Modalità Simula per vedere senza rischi",
+    "p1-btn":           "⬇ Scarica Demo",
+    "badge-popular":    "Miglior valore",
+    "p2-plan":          "Licenza permanente (pagamento unico)",
+    "p2-desc":          "Pagamento unico · Aggiornamenti futuri inclusi",
+    "p2-li1":           "Nessuna scadenza",
+    "p2-li2":           "Aggiornamenti inclusi",
+    "p2-li3":           "Senza abbonamento",
+    "p2-li4":           "Supporto via email",
+    "p2-btn":           "Acquista licenza — 19,99 €",
+    "p3-plan":          "Licenza 30 giorni",
+    "p3-desc":          "Pagamento unico · Accesso completo per 30 giorni",
+    "p3-li2":           "Valida 30 giorni dall'attivazione",
+    "p3-li4":           "Download immediato dopo il pagamento",
+    "p3-btn":           "Ottieni licenza 30 giorni",
+    "faq-h2":           "Domande frequenti",
+    "faq-q1":           "Windows mostra \"Windows ha protetto il tuo PC\". È sicuro?",
+    "faq-a1":           "Sì, è completamente sicuro. Questo avviso appare con <strong>qualsiasi software indipendente</strong> privo di certificato di firma del codice (molto costoso). Per continuare:<ol><li>Clicca su <strong>\"Ulteriori informazioni\"</strong></li><li>Poi su <strong>\"Esegui comunque\"</strong></li></ol>FotoVault Pro non accede a internet, non raccoglie dati e non elimina mai file senza il tuo permesso.",
+    "faq-q2":           "FotoVault Pro può eliminare le mie foto senza che io lo sappia?",
+    "faq-a2":           "No. Il programma <strong>non elimina mai i file dall'origine</strong>. In modalità Sposta, trasferisce il file; in modalità Copia, mantiene l'originale intatto. La <strong>modalità Simula</strong> ti permette di vedere esattamente cosa farebbe prima di eseguire qualsiasi operazione.",
+    "faq-q3":           "Funziona con le foto iPhone (HEIC)?",
+    "faq-a3":           "Sì. FotoVault Pro converte automaticamente i file HEIC/HEIF di iPhone in JPG standard, senza software aggiuntivo.",
+    "faq-q4":           "Devo installare Python, .NET o un altro programma?",
+    "faq-a4":           "No. FotoVault Pro è un eseguibile <strong>autonomo</strong>. Non richiede software aggiuntivo né connessione internet.",
+    "faq-q5":           "Qual è la differenza tra la demo e la versione completa?",
+    "faq-a5": "La demo include tutte le funzioni e permette di organizzare fino a 200 file, senza limiti di tempo. La licenza rimuove questo limite. La licenza permanente include gli aggiornamenti futuri; la licenza di 30 giorni include gli aggiornamenti mentre è attiva. Supporto: <a href=\"mailto:fotovaultpro@gmail.com\">fotovaultpro@gmail.com</a>.",
+    "faq-q6":           "Come acquisto la licenza?",
+    "faq-a6":           "È immediato e senza registrazione previa. Clicca sul pulsante di acquisto e verrai reindirizzato alla pagina di pagamento sicuro (Payhip). Una volta completato il pagamento, <strong>l'app e la tua licenza vengono scaricate automaticamente</strong> da quella stessa pagina. Non devi contattare nessuno né aspettare email.",
+    "cta-h2":           "Pronto a ordinare la tua collezione una volta per tutte?",
+    "cta-p":            "Scarica ora la demo gratuita. Senza registrazione, senza carta, senza limiti di tempo.",
+    "cl-new":           "NUOVO",
+    "cl-jul26":         "Luglio 2026",
+    "cl-jun26":         "Giugno 2026",
+    "cl-may26":         "Maggio 2026",
+    "cl-apr26":         "Aprile 2026",
+    "cl-v1033-title":   "Correzioni e miglioramenti rispetto a v10.3.2",
+    "cl-v1033-li1":     "Rotazione video molto più veloce: i video grandi non vengono più ri-codificati inutilmente.",
+    "cl-v1033-li2":     "Nuova barra di avanzamento durante la rotazione dei video, con percentuale in tempo reale.",
+    "cl-v1033-li3":     "Popup di recensione nella versione DEMO per valutare facilmente l'app.",
+    "cl-v1033-li4":     "Miglioramenti delle prestazioni e della stabilità.",
+    "cl-v1032-title":   "Prestazioni video, barra di avanzamento e popup recensione",
+    "cl-v1032-li1":     "Rotazione video molto più veloce: i video 4K e i clip lunghi non vengono più ri-codificati inutilmente.",
+    "cl-v1032-li2":     "Nuova barra di avanzamento durante la correzione delle rotazioni, con percentuale in tempo reale.",
+    "cl-v1032-li3":     "Popup di recensione per valutare facilmente l'app dopo aver organizzato i file.",
+    "cl-v1032-li4":     "Miglioramenti delle prestazioni e della stabilità.",
+    "cl-v1030-title":   "Nuove lingue: Francese, Tedesco, Italiano e Portoghese",
+    "cl-v1030-li1":     "Interfaccia tradotta al 100% in 6 lingue (ES, EN, FR, DE, IT, PT) — 441 testi verificati",
+    "cl-v1030-li2":     "Procedura guidata \"Guida introduttiva\" completa in tutte le lingue",
+    "cl-v1030-li3":     "Menu, tooltip, messaggi di log e dialoghi duplicati/simili tradotti",
+    "cl-v1022-title":   "Correzioni minori",
+    "cl-v1022-li1":     "Prezzo licenza 30 giorni corretto nel banner (rimosso \"/mese\")",
+    "cl-v1022-li2":     "Log spostato in %LOCALAPPDATA% invece del Desktop",
+    "cl-v1022-li3":     "Rimossa finestra console residua all'avvio",
+    "cl-v1021-title":   "Correzioni e miglioramenti delle prestazioni",
+    "cl-v1021-li1":     "Le sottocartelle interne non vengono più scansionate come origine (falsi duplicati corretti)",
+    "cl-v1021-li2":     "Rotazione video iPhone fino a 15× più veloce con ffmpeg ultrafast",
+    "cl-v1021-li3":     "Licenza stabile anche cambiando rete o usando VPN",
+    "cl-v1021-li4":     "File .IMG_xxx / .VID_xxx di Google e Android elaborati correttamente",
+    "cl-v1021-li5":     "Soglia sfocature regolata a 8.0 · Icona desktop selezionata per impostazione predefinita",
+    "cl-v1011-title":   "Correzione dell'assistente di avvio",
+    "cl-v1011-li1":     "Risolto errore nella procedura guidata iniziale",
+    "cl-v1011-li2":     "Migliorata la conversione HEIC su Windows 11",
+    "cl-v1000-title":   "Riprogettazione completa dell'interfaccia",
+    "cl-v1000-li1":     "Nuova interfaccia bilingue (ES / EN)",
+    "cl-v1000-li2":     "Rilevamento foto sfocate integrato",
+    "cl-v1000-li3":     "Report PDF generato al termine di ogni sessione",
+    "cl-v1000-li4":     "Modalità Simula per anteprima senza rischi"
+  },
+  pt: {
+    "nav-features":     "Funcionalidades",
+    "nav-screenshots":  "Capturas",
+    "nav-whats-new":    "Novidades",
+    "nav-pricing":      "Preços",
+    "nav-download":     "Baixar Demo",
+    "dl-free-on":       "Baixar Demo Grátis em",
+    "hero-badge":       "✦ Versão 10.3.3 · Windows 10/11",
+    "hero-h1":          "Organize e proteja<br /><span>as suas memórias</span>, sem perder nada",
+    "hero-p":           "FotoVault Pro classifica automaticamente milhares de fotos e vídeos por data, separa duplicados, semelhantes e desfocados em pastas distintas, converte HEIC e corrige rotações. <strong>Nunca elimina nenhum ficheiro.</strong>",
+    "meta-1":           "Sem dependências necessárias",
+    "meta-2":           "Não apaga os seus ficheiros",
+    "meta-3":           "6 idiomas disponíveis",
+    "meta-4":           "Sem pagamentos recorrentes",
+    "security-notice":  "<strong>O Windows mostra um aviso de segurança?</strong> É normal em software independente. Clique em <strong>\"Mais informações\"</strong> e depois em <strong>\"Executar mesmo assim\"</strong>. As suas fotos são processadas no seu computador e o FotoVault Pro não elimina ficheiros sem a sua permissão. <a href=\"#faq\" style=\"color:var(--teal)\">Saber mais →</a>",
+    "stat-1":           "Modos de trabalho",
+    "stat-2":           "Deteção exata de duplicados",
+    "stat-3":           "Deteção de imagens semelhantes",
+    "stat-4":           "Conversão iPhone nativa",
+    "stat-5":           "Ficheiros eliminados",
+    "hero-demo-btn": "⬇ Descarregar a demo gratuita para Windows",
+    "hero-demo-note": "Sem registo · Sem cartão · Windows 10/11",
+    "hero-demo-links": "<a href=\"#precios\">Ver licenças</a> · <a href=\"https://apps.microsoft.com/detail/9pnrnc9872l6\" target=\"_blank\" rel=\"noopener\">Também disponível na Microsoft Store</a>",
+    "ss-label":         "Capturas de ecrã",
+    "ss-h2":            "Veja FotoVault Pro em ação",
+    "ss-sub":           "Interface clara e intuitiva, com estatísticas em tempo real",
+    "feat-label":       "Funcionalidades",
+    "feat-h2":          "Tudo o que precisa para a sua coleção",
+    "f1-t":             "Organização automática por data",
+    "f1-p":             "Cria pastas por ano e mês a partir dos metadados EXIF de cada foto ou vídeo.",
+    "f2-t":             "Deteção de duplicados exatos",
+    "f2-p":             "Compara ficheiros byte a byte com SHA-256. Zero falsos positivos.",
+    "f3-t":             "Imagens semelhantes (pHash)",
+    "f3-p":             "Encontra fotos quase idênticas mesmo que tenham nome ou tamanho diferente.",
+    "f4-t":             "Deteção de fotos desfocadas",
+    "f4-p":             "Identifica imagens sem foco e separa-as automaticamente para revisão.",
+    "f5-t":             "Conversão HEIC / HEIF",
+    "f5-p":             "Converte o formato nativo do iPhone para JPG compatível com qualquer sistema.",
+    "f6-t":             "Correção de rotação",
+    "f6-p":             "Corrige automaticamente vídeos e imagens rodados sem perda de qualidade.",
+    "f7-t":             "Lixo Android",
+    "f7-p":             "Deteta os ficheiros da lixeira oculta de dispositivos Android para que possa verificá-los.",
+    "f8-t":             "Relatório PDF",
+    "f8-p":             "Gera um relatório completo de tudo o que a ferramenta fez em cada sessão.",
+    "f9-t":             "3 modos de trabalho",
+    "f9-p":             "<strong>Mover, Copiar ou Simular</strong> — teste sem risco antes de tocar em qualquer coisa.",
+    "cl-label":         "Histórico de versões",
+    "cl-h2":            "Sempre a melhorar",
+    "cl-sub":           "FotoVault Pro é atualizado regularmente com novas funcionalidades e correções",
+    "pr-label":         "Preços",
+    "pr-h2":            "Escolha a sua licença",
+    "pr-sub":           "Comece grátis com a demo, sem cartão de crédito",
+    "p1-plan":          "Demo gratuita",
+    "p1-desc":          "Experimente todas as funcionalidades, sem limite de tempo, organizando até 200 ficheiros.",
+    "p1-li1":           "Todas as funcionalidades incluídas",
+    "p1-li2":           "Sem registo",
+    "p1-li4":           "Modo Simular para ver sem risco",
+    "p1-btn":           "⬇ Baixar Demo",
+    "badge-popular":    "Melhor valor",
+    "p2-plan":          "Licença permanente (pagamento único)",
+    "p2-desc":          "Pagamento único · Atualizações futuras incluídas",
+    "p2-li1":           "Sem data de expiração",
+    "p2-li2":           "Atualizações incluídas",
+    "p2-li3":           "Sem subscrição",
+    "p2-li4":           "Suporte por email",
+    "p2-btn":           "Comprar licença permanente — 19,99 €",
+    "p3-plan":          "Licença 30 dias",
+    "p3-desc":          "Pagamento único · Acesso completo durante 30 dias",
+    "p3-li2":           "Válida 30 dias após ativação",
+    "p3-li4":           "Download imediato após pagamento",
+    "p3-btn":           "Obter licença 30 dias",
+    "faq-h2":           "Perguntas frequentes",
+    "faq-q1":           "O Windows mostra \"O Windows protegeu o seu PC\". É seguro?",
+    "faq-a1":           "Sim, é completamente seguro. Este aviso aparece com <strong>qualquer software independente</strong> sem certificado de assinatura de código (muito caro). Para continuar:<ol><li>Clique em <strong>\"Mais informações\"</strong></li><li>Depois em <strong>\"Executar mesmo assim\"</strong></li></ol>FotoVault Pro não acede à internet, não recolhe dados e nunca elimina ficheiros sem a sua permissão.",
+    "faq-q2":           "O FotoVault Pro pode apagar as minhas fotos sem eu saber?",
+    "faq-a2":           "Não. O programa <strong>nunca elimina ficheiros da origem</strong>. No modo Mover, transfere o ficheiro; no modo Copiar, mantém o original intacto. O <strong>modo Simular</strong> permite ver exatamente o que faria antes de executar qualquer operação.",
+    "faq-q3":           "Funciona com fotos iPhone (HEIC)?",
+    "faq-a3":           "Sim. FotoVault Pro converte automaticamente ficheiros HEIC/HEIF do iPhone para JPG padrão, sem software adicional.",
+    "faq-q4":           "Preciso de instalar Python, .NET ou outro programa?",
+    "faq-a4":           "Não. FotoVault Pro é um executável <strong>autónomo</strong>. Não requer software adicional nem ligação à internet.",
+    "faq-q5":           "Qual é a diferença entre a demo e a versão completa?",
+    "faq-a5":           "A demo inclui todas as funcionalidades do programa. A licença desbloqueia o uso sem restrições para fins profissionais ou comerciais e dá acesso a versões futuras sem custo adicional.",
+    "faq-q6":           "Como compro a licença?",
+    "faq-a6":           "É imediato e sem registo prévio. Clique no botão de compra e será redirecionado para a página de pagamento seguro (Payhip). Após o pagamento, <strong>a aplicação e a sua licença são transferidas automaticamente</strong> a partir dessa mesma página. Não precisa de contactar ninguém nem aguardar emails.",
+    "cta-h2":           "Pronto para organizar a sua coleção de uma vez por todas?",
+    "cta-p":            "Baixe agora a demo gratuita. Sem registo, sem cartão, sem limite de tempo.",
+    "cl-new":           "NOVO",
+    "cl-jul26":         "Julho 2026",
+    "cl-jun26":         "Junho 2026",
+    "cl-may26":         "Maio 2026",
+    "cl-apr26":         "Abril 2026",
+    "cl-v1033-title":   "Correções e melhorias em relação à v10.3.2",
+    "cl-v1033-li1":     "Rotação de vídeo muito mais rápida: vídeos grandes já não são re-codificados desnecessariamente.",
+    "cl-v1033-li2":     "Nova barra de progresso ao rodar vídeos, com percentagem em tempo real.",
+    "cl-v1033-li3":     "Popup de avaliação na versão DEMO para classificar facilmente a app.",
+    "cl-v1033-li4":     "Melhorias de desempenho e estabilidade.",
+    "cl-v1032-title":   "Desempenho de vídeo, barra de progresso e popup de avaliação",
+    "cl-v1032-li1":     "Rotação de vídeo muito mais rápida: vídeos 4K e clips longos já não são re-codificados desnecessariamente.",
+    "cl-v1032-li2":     "Nova barra de progresso ao corrigir rotações, com percentagem em tempo real.",
+    "cl-v1032-li3":     "Popup de avaliação para classificar facilmente a app após organizar os seus ficheiros.",
+    "cl-v1032-li4":     "Melhorias de desempenho e estabilidade.",
+    "cl-v1030-title":   "Novos idiomas: Francês, Alemão, Italiano e Português",
+    "cl-v1030-li1":     "Interface 100% traduzida em 6 idiomas (ES, EN, FR, DE, IT, PT) — 441 textos verificados",
+    "cl-v1030-li2":     "Assistente \"Guia de início\" completo em todos os idiomas",
+    "cl-v1030-li3":     "Menus, tooltips, mensagens de registo e diálogos de duplicados/semelhantes traduzidos",
+    "cl-v1022-title":   "Correções menores",
+    "cl-v1022-li1":     "Preço da licença de 30 dias corrigido no banner (removido \"/mês\")",
+    "cl-v1022-li2":     "Registo movido para %LOCALAPPDATA% em vez do Ambiente de Trabalho",
+    "cl-v1022-li3":     "Removida janela de consola residual no arranque",
+    "cl-v1021-title":   "Correções e melhorias de desempenho",
+    "cl-v1021-li1":     "Subpastas internas já não são analisadas como origem (falsos duplicados corrigidos)",
+    "cl-v1021-li2":     "Rotação de vídeo iPhone até 15× mais rápida com ffmpeg ultrafast",
+    "cl-v1021-li3":     "Licença estável mesmo mudando de rede ou usando VPN",
+    "cl-v1021-li4":     "Ficheiros .IMG_xxx / .VID_xxx do Google e Android processados corretamente",
+    "cl-v1021-li5":     "Limiar de desfoque ajustado para 8.0 · Ícone do ambiente de trabalho marcado por omissão",
+    "cl-v1011-title":   "Correção do assistente de início",
+    "cl-v1011-li1":     "Corrigido erro no assistente de primeiros passos",
+    "cl-v1011-li2":     "Melhorada a conversão HEIC no Windows 11",
+    "cl-v1000-title":   "Redesenho completo da interface",
+    "cl-v1000-li1":     "Nova interface bilingue (ES / EN)",
+    "cl-v1000-li2":     "Deteção de fotos desfocadas incorporada",
+    "cl-v1000-li3":     "Relatório PDF gerado no final de cada sessão",
+    "cl-v1000-li4":     "Modo Simular para pré-visualizar sem risco"
+  }
+};
+
+const FLAGS = { es: "🇪🇸", en: "🇬🇧", fr: "🇫🇷", de: "🇩🇪", it: "🇮🇹", pt: "🇵🇹" };
+
+function switchLang(lang) {
+  const t = TRANSLATIONS[lang];
+  if (!t) return;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  const flagEl = document.getElementById("lang-flag");
+  if (flagEl) flagEl.textContent = FLAGS[lang];
+
+  document.querySelectorAll(".lang-option").forEach(opt => {
+    opt.classList.toggle("active", opt.getAttribute("onclick") === `switchLang('${lang}')`);
+  });
+
+  localStorage.setItem("fvp-lang", lang);
+  document.documentElement.lang = lang;
+}
+
+(function () {
+  const saved = localStorage.getItem("fvp-lang");
+  const browser = (navigator.language || "es").slice(0, 2).toLowerCase();
+  const lang = (saved && TRANSLATIONS[saved]) ? saved : (TRANSLATIONS[browser] ? browser : "es");
+  if (lang !== "es") switchLang(lang);
+  else {
+    const flagEl = document.getElementById("lang-flag");
+    if (flagEl) flagEl.textContent = FLAGS["es"];
+    document.querySelectorAll(".lang-option").forEach(opt => {
+      opt.classList.toggle("active", opt.getAttribute("onclick") === "switchLang('es')");
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
